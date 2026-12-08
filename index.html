@@ -1,1734 +1,342 @@
-<!DOCTYPE html>
-<html lang="en" data-lang="en">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NICOLAS FERNANDEZ — Head of Learning · AI-Augmented Education Systems</title>
-<meta name="description" content="Head of Learning building AI-augmented education systems. 10+ years architecting learning experiences for adults at scale.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nicolas Fernández · Applied AI & Learning Architect</title>
+<meta name="description" content="Applied AI and learning architect. I design learning systems where AI is part of the architecture, and I build the prototypes and evals that show whether they work.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* ============================================
-   RESET & BASE
-   ============================================ */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root{
+  --paper:#EEECE7; --sheet:#F7F6F2; --ink:#15171C; --ink2:#4A4E57; --mute:#7D818A; --line:#D7D3CA;
+  --accent:#2A4BD0;
+  --c-career:#15171C; --c-eval:#2A4BD0; --c-proto:#B4472A; --c-design:#2F7A54; --c-program:#8A6A1F; --c-research:#5B4B8A;
+  --serif:"Newsreader",Georgia,serif; --sans:"Inter",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --H:min(52vh,420px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.mono{font-family:var(--mono)}
+.lbl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
 
-:root {
-  /* Editorial warm palette — inspired by your methodological analysis doc */
-  --bg: #F5EFE0;            /* warm cream — main bg */
-  --bg-2: #FBF7EB;          /* lighter cream */
-  --bg-3: #FFFFFF;          /* white for contrast sections */
-  --bg-deep: #1B3A5C;       /* navy — deep contrast sections */
+/* nav */
+nav.top{display:flex;justify-content:space-between;align-items:center;padding:22px 28px;max-width:1180px;margin:0 auto}
+nav.top .name{font-family:var(--serif);font-size:19px}
+nav.top .links{display:flex;gap:22px}
+nav.top .links a{font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--ink2)}
+nav.top .links a:hover{color:var(--accent)}
 
-  --ink: #1F1F1F;            /* near-black text */
-  --ink-2: #4A4A4A;          /* secondary text */
-  --ink-3: #7A7468;          /* muted, warm gray */
-  --ink-on-dark: #F5EFE0;    /* text on navy bg */
+/* opening */
+.open{padding-top:72px;padding-bottom:64px}
+.open h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.6vw,72px);line-height:1.04;letter-spacing:-.02em;margin:18px 0 26px;max-width:17ch}
+.open h1 em{font-style:italic;color:var(--accent)}
+.open .lede{font-size:clamp(17px,1.5vw,19px);color:var(--ink2);max-width:62ch;margin:0 0 34px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid var(--line);padding-top:22px;max-width:980px}
+@media (max-width:760px){.facts{grid-template-columns:1fr 1fr}}
+.facts b{display:block;font-family:var(--serif);font-weight:400;font-size:19px;margin-top:6px}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;max-width:980px}
+@media (max-width:760px){.pillars{grid-template-columns:1fr}}
+.pillars div{border-left:2px solid var(--ink);padding:2px 0 2px 14px;font-size:14.5px;color:var(--ink2)}
+.pillars b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 14px var(--sans);text-decoration:none;border:1px solid var(--ink);border-radius:999px;padding:10px 18px;background:var(--ink);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 
-  --rule: #D9CDB0;           /* warm divider */
-  --rule-light: #E8DDC1;
+/* library */
+.library{border-top:1px solid var(--line);padding-top:46px;padding-bottom:30px}
+.libhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.libhead h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,42px);letter-spacing:-.01em;margin:8px 0 0}
+.libhead p{margin:6px 0 0;color:var(--ink2);max-width:52ch;font-size:15px}
+.stage{position:relative;height:calc(var(--H) + 90px);margin-top:26px;overflow:hidden;perspective:1800px}
+.shelfline{position:absolute;left:0;right:0;bottom:44px;height:1px;background:var(--line)}
+.row{position:absolute;left:0;bottom:45px;height:var(--H);display:flex;align-items:flex-end;gap:10px;transition:transform .8s var(--ease);will-change:transform}
+.book{position:relative;flex:0 0 auto;width:calc(var(--H)*.15);height:100%;border:0;padding:0;background:none;cursor:pointer;transition:width .8s var(--ease),transform .5s var(--ease)}
+.book:hover:not(.on){transform:translateY(-10px)}
+.book:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.spine,.cover{position:absolute;inset:0;border-radius:3px;overflow:hidden}
+.spine{background:var(--c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 0 12px;box-shadow:inset -6px 0 10px rgba(0,0,0,.18),inset 3px 0 0 rgba(255,255,255,.12);transition:opacity .45s var(--ease)}
+.spine .vn{font-family:var(--serif);font-size:15px;font-style:italic}
+.spine .st{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--serif);font-size:clamp(14px,calc(var(--H)*.045),19px);line-height:1;white-space:nowrap;letter-spacing:.01em}
+.spine .kd{font-family:var(--mono);font-size:9px;letter-spacing:.14em;writing-mode:vertical-rl;transform:rotate(180deg);opacity:.75}
+.cover{background:var(--sheet);border:1px solid var(--line);display:flex;flex-direction:column;opacity:0;transform:rotateY(70deg);transform-origin:left center;transition:opacity .5s var(--ease),transform .8s var(--ease);box-shadow:0 30px 50px -30px rgba(20,16,10,.6)}
+.cover .band{height:10px;background:var(--c);flex:0 0 auto}
+.cover .in{padding:16px 18px 0;flex:0 0 auto}
+.cover .vn{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--mute)}
+.cover h3{font-family:var(--serif);font-weight:400;font-size:clamp(20px,calc(var(--H)*.062),27px);line-height:1.08;margin:6px 0 4px;letter-spacing:-.01em}
+.cover .kd{font-family:var(--mono);font-size:10.5px;color:var(--c)}
+.cover .img{flex:1 1 auto;margin:14px 18px 18px;border-radius:2px;background:#E4E1DA center/cover no-repeat;border:1px solid var(--line)}
+.cover .img.type{display:flex;align-items:flex-end;padding:14px;font-family:var(--serif);font-style:italic;font-size:15px;color:var(--ink2);background:repeating-linear-gradient(135deg,transparent 0 9px,rgba(0,0,0,.035) 9px 10px)}
+.book.on{width:calc(var(--H)*.68)}
+.book.on .spine{opacity:0}
+.book.on .cover{opacity:1;transform:rotateY(0) rotateZ(-1.2deg) translateY(-6px)}
+.shelfnav{display:flex;justify-content:space-between;align-items:center;gap:14px 20px;margin-top:4px;flex-wrap:wrap}
+.cap{min-height:58px}
+.cap .t{font-family:var(--serif);font-size:24px;line-height:1.15}
+.cap .s{font-family:var(--mono);font-size:12px;color:var(--ink2);margin-top:4px}
+.arrows{display:flex;gap:8px;flex:0 0 auto}
+.arr{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:18px;color:var(--ink)}
+.arr:hover{border-color:var(--ink)}
+.openbtn{margin-left:8px}
 
-  --navy: #1B3A5C;           /* primary accent */
-  --navy-soft: #2A5580;
-  --mustard: #E8B547;        /* secondary accent — highlights, metrics */
-  --terracotta: #C8542D;     /* tertiary — links, hover, important data */
-  --terracotta-soft: #E07650;
+/* list view */
+.list{border-top:1px solid var(--line);margin-top:40px;padding-top:26px}
+.list ol{list-style:none;margin:16px 0 0;padding:0;columns:2;column-gap:40px}
+@media (max-width:760px){.list ol{columns:1}}
+.list li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line)}
+.list button{background:none;border:0;padding:0;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+.list .n{font-family:var(--mono);font-size:11px;color:var(--mute);margin-right:10px}
+.list .k{display:block;font-family:var(--mono);font-size:11.5px;color:var(--ink2);margin-left:34px}
 
-  /* Type */
-  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
-  --sans: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', system-ui, sans-serif;
+/* reading sheet */
+.sheet{position:fixed;inset:0;z-index:50;background:var(--sheet);overflow-y:auto;visibility:hidden;clip-path:inset(100% 0 0 0);transition:clip-path .75s var(--ease),visibility 0s .75s}
+.sheet.show{visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path .75s var(--ease),visibility 0s 0s}
+.sheet .bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;background:rgba(247,246,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:2}
+.sheet .bar button{font:500 13px var(--sans);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.sheet .bar button:hover{border-color:var(--ink)}
+.read{max-width:780px;margin:0 auto;padding:46px 28px 90px}
+.read .band{height:6px;width:64px;background:var(--c);margin-bottom:18px}
+.read h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,54px);line-height:1.04;letter-spacing:-.02em;margin:10px 0 14px}
+.read .dek{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.4;color:var(--ink2);margin:0 0 26px}
+.read h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--c);font-weight:500;margin:34px 0 8px}
+.read p{margin:0 0 12px;color:#2B2E35}
+.read ul{margin:0 0 12px;padding-left:18px;color:#2B2E35}
+.read li{margin-bottom:6px}
+.read figure{margin:22px 0}
+.read figure img{width:100%;border:1px solid var(--line);border-radius:3px;display:block}
+.read figcaption{font-family:var(--mono);font-size:11.5px;color:var(--mute);margin-top:6px}
+.read .links{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 6px}
+.read .lesson{border-left:2px solid var(--c);padding:4px 0 4px 16px;font-family:var(--serif);font-size:19px;line-height:1.4;margin:10px 0}
+.read .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--mono);font-size:12px;color:var(--ink2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:22px}
+.role{padding:16px 0;border-bottom:1px solid var(--line)}
+.role h5{font-family:var(--serif);font-weight:500;font-size:21px;margin:0}
+.role .y{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.role p{margin:6px 0 0;font-size:15px}
 
-  /* Layout */
-  --max: 1280px;
-  --pad-x: clamp(20px, 4vw, 64px);
-
-  /* Motion */
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 16.5px;
-  line-height: 1.6;
-  font-weight: 400;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
-}
-
-/* Very subtle paper grain */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1000;
-  opacity: 0.025;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-a { color: inherit; text-decoration: none; }
-button { font-family: inherit; cursor: pointer; }
-img { max-width: 100%; height: auto; display: block; }
-
-/* ============================================
-   TYPOGRAPHY UTILITIES
-   ============================================ */
-.eyebrow {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  font-weight: 500;
-}
-
-/* ============================================
-   NAV
-   ============================================ */
-.nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 100;
-  padding: 16px var(--pad-x);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  background: rgba(245, 239, 224, 0.85);
-  border-bottom: 1px solid var(--rule-light);
-}
-.nav-brand {
-  font-family: var(--serif);
-  font-size: 17px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--navy);
-}
-.nav-brand::before {
-  content: '';
-  width: 8px; height: 8px;
-  background: var(--mustard);
-  border-radius: 50%;
-}
-.nav-links {
-  display: flex;
-  gap: 32px;
-  align-items: center;
-}
-.nav-links a {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.05em;
-  color: var(--ink-2);
-  transition: color 0.2s var(--ease);
-  position: relative;
-  padding: 4px 0;
-}
-.nav-links a:hover { color: var(--terracotta); }
-.nav-links a:hover::after {
-  content: '';
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 1.5px;
-  background: var(--terracotta);
-}
-.lang-switch {
-  border: 1px solid var(--rule);
-  background: transparent;
-  color: var(--ink-2);
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  padding: 6px 12px;
-  border-radius: 4px;
-  transition: all 0.2s var(--ease);
-}
-.lang-switch:hover {
-  border-color: var(--navy);
-  color: var(--navy);
-}
-@media (max-width: 720px) {
-  .nav-links a:not(.lang-switch) { display: none; }
-}
-
-/* ============================================
-   HERO
-   ============================================ */
-.hero {
-  min-height: 100vh;
-  padding: 140px var(--pad-x) 80px;
-  max-width: var(--max);
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  position: relative;
-}
-
-.hero-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 40px;
-  padding: 6px 14px;
-  border: 1px solid var(--rule);
-  border-radius: 100px;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--ink-2);
-  width: fit-content;
-  background: var(--bg-2);
-}
-.hero-status .pulse {
-  width: 6px; height: 6px;
-  background: var(--mustard);
-  border-radius: 50%;
-  animation: pulse 2s infinite;
-}
-@keyframes pulse {
-  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(232, 181, 71, 0.5); }
-  50% { opacity: 0.7; box-shadow: 0 0 0 8px rgba(232, 181, 71, 0); }
-}
-
-.hero-title {
-  font-family: var(--serif);
-  font-weight: 300;
-  font-size: clamp(48px, 9vw, 132px);
-  line-height: 0.92;
-  letter-spacing: -0.035em;
-  margin-bottom: 36px;
-  max-width: 13ch;
-  font-variation-settings: "opsz" 144;
-  color: var(--ink);
-}
-.hero-title em {
-  font-style: italic;
-  font-weight: 400;
-  color: var(--terracotta);
-}
-.hero-title .underline {
-  position: relative;
-  display: inline-block;
-  z-index: 1;
-}
-.hero-title .underline::after {
-  content: '';
-  position: absolute;
-  left: -4px; right: -4px; bottom: 0.05em;
-  height: 0.18em;
-  background: var(--mustard);
-  opacity: 0.55;
-  z-index: -1;
-}
-
-.hero-sub {
-  font-size: clamp(17px, 1.4vw, 20px);
-  line-height: 1.55;
-  color: var(--ink-2);
-  max-width: 58ch;
-  margin-bottom: 64px;
-  font-weight: 400;
-}
-.hero-sub strong { color: var(--ink); font-weight: 500; }
-.hero-sub em { color: var(--navy); font-style: italic; font-weight: 500; }
-
-.hero-meta {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 32px;
-  padding-top: 32px;
-  border-top: 1px solid var(--rule);
-  max-width: 920px;
-}
-.hero-meta-item .label {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  margin-bottom: 8px;
-}
-.hero-meta-item .value {
-  font-family: var(--serif);
-  font-size: 19px;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-}
-.hero-meta-item .value.big {
-  font-size: 36px;
-  line-height: 1;
-  color: var(--terracotta);
-  font-weight: 500;
-}
-.hero-meta-item .value.big small {
-  font-size: 0.5em;
-  color: var(--ink-3);
-}
-
-/* Decorative corner mark */
-.hero-mark {
-  position: absolute;
-  top: 130px;
-  right: var(--pad-x);
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.15em;
-  color: var(--ink-3);
-  text-align: right;
-  line-height: 1.7;
-}
-@media (max-width: 720px) {
-  .hero-mark { display: none; }
-}
-
-/* ============================================
-   SECTION FRAME
-   ============================================ */
-section { padding: 110px var(--pad-x); }
-.section-inner { max-width: var(--max); margin: 0 auto; }
-
-.section-head {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 56px;
-  align-items: end;
-  margin-bottom: 80px;
-  padding-bottom: 32px;
-  border-bottom: 1px solid var(--rule);
-}
-@media (max-width: 880px) {
-  .section-head { grid-template-columns: 1fr; gap: 16px; }
-}
-.section-num {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.15em;
-  color: var(--ink-3);
-}
-.section-title {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(36px, 5vw, 64px);
-  line-height: 1.02;
-  letter-spacing: -0.025em;
-  color: var(--ink);
-}
-.section-title em { font-style: italic; color: var(--terracotta); font-weight: 400; }
-
-/* ============================================
-   WORK / CASES
-   ============================================ */
-.case {
-  display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 64px;
-  padding: 72px 0;
-  border-top: 1px solid var(--rule);
-  position: relative;
-}
-.case:last-child { border-bottom: 1px solid var(--rule); }
-@media (max-width: 880px) {
-  .case { grid-template-columns: 1fr; gap: 24px; padding: 56px 0; }
-}
-
-.case-aside {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  position: sticky;
-  top: 100px;
-  align-self: start;
-}
-@media (max-width: 880px) {
-  .case-aside { position: static; }
-}
-.case-num {
-  font-family: var(--serif);
-  font-size: 64px;
-  line-height: 1;
-  font-weight: 300;
-  letter-spacing: -0.03em;
-  color: var(--navy);
-  font-style: italic;
-}
-.case-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.case-tag {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  padding: 4px 9px;
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  color: var(--ink-2);
-  text-transform: uppercase;
-  background: var(--bg-2);
-}
-.case-period {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--ink-3);
-  letter-spacing: 0.05em;
-  margin-top: 4px;
-}
-
-.case-body { min-width: 0; }
-.case-title {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(30px, 3.8vw, 46px);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  margin-bottom: 20px;
-  color: var(--ink);
-}
-.case-tagline {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 300;
-  font-size: clamp(18px, 1.8vw, 23px);
-  line-height: 1.4;
-  color: var(--ink-2);
-  margin-bottom: 44px;
-  max-width: 58ch;
-  padding-left: 18px;
-  border-left: 3px solid var(--mustard);
-}
-
-/* Hero metrics row inside case */
-.metrics-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 28px;
-  padding: 32px 0;
-  margin-bottom: 44px;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-}
-.metric .num {
-  font-family: var(--serif);
-  font-size: clamp(34px, 4vw, 52px);
-  line-height: 1;
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  color: var(--terracotta);
-  margin-bottom: 8px;
-  font-style: italic;
-}
-.metric .num.alt-1 { color: var(--navy); }
-.metric .num.alt-2 { color: var(--mustard); }
-.metric .num.alt-3 { color: var(--terracotta-soft); }
-.metric .label {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  line-height: 1.4;
-}
-
-/* Case content blocks */
-.case-block {
-  margin-bottom: 52px;
-}
-.case-block:last-child { margin-bottom: 0; }
-.block-label {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--terracotta);
-  margin-bottom: 16px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-weight: 500;
-}
-.block-label::before {
-  content: '';
-  width: 16px;
-  height: 1.5px;
-  background: var(--terracotta);
-}
-.block-content {
-  font-size: 16.5px;
-  line-height: 1.7;
-  color: var(--ink-2);
-  max-width: 70ch;
-}
-.block-content strong { color: var(--ink); font-weight: 500; }
-.block-content em { color: var(--navy); font-style: italic; }
-.block-content p + p { margin-top: 16px; }
-
-/* List inside case blocks */
-.case-list {
-  list-style: none;
-  margin-top: 14px;
-}
-.case-list li {
-  padding: 16px 0 16px 26px;
-  border-bottom: 1px solid var(--rule-light);
-  position: relative;
-  color: var(--ink-2);
-  font-size: 15.5px;
-  line-height: 1.6;
-}
-.case-list li::before {
-  content: '→';
-  position: absolute;
-  left: 0; top: 16px;
-  color: var(--terracotta);
-  font-family: var(--mono);
-  font-weight: 500;
-}
-.case-list li:last-child { border-bottom: none; }
-.case-list li strong { color: var(--ink); font-weight: 500; }
-.case-list li em { color: var(--navy); font-style: italic; }
-
-/* Image / artifact placeholder */
-.artifact {
-  background: var(--bg-3);
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  padding: 80px 32px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: var(--ink-3);
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  margin: 24px 0;
-  min-height: 220px;
-}
-.artifact::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    repeating-linear-gradient(45deg, transparent 0, transparent 14px, rgba(27, 58, 92, 0.04) 14px, rgba(27, 58, 92, 0.04) 15px);
-  pointer-events: none;
-}
-.artifact-label {
-  display: inline-block;
-  padding: 6px 14px;
-  background: var(--mustard);
-  border-radius: 3px;
-  color: var(--ink);
-  margin-bottom: 14px;
-  font-size: 10px;
-  font-weight: 500;
-  position: relative;
-  z-index: 1;
-}
-.artifact-desc {
-  color: var(--ink-2);
-  font-family: var(--serif);
-  font-size: 15px;
-  letter-spacing: 0;
-  max-width: 42ch;
-  line-height: 1.5;
-  font-style: italic;
-  position: relative;
-  z-index: 1;
-}
-
-/* When you embed real images: */
-.case-image {
-  width: 100%;
-  border-radius: 4px;
-  border: 1px solid var(--rule);
-  margin: 24px 0;
-  display: block;
-}
-.case-image-caption {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--ink-3);
-  text-align: center;
-  margin-top: -16px;
-  margin-bottom: 24px;
-  letter-spacing: 0.05em;
-}
-
-/* Grid of two artifacts */
-.artifact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-  margin: 24px 0;
-}
-@media (max-width: 720px) {
-  .artifact-grid { grid-template-columns: 1fr; }
-}
-
-/* Pull quote */
-.pull-quote {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(22px, 2.4vw, 30px);
-  line-height: 1.4;
-  color: var(--ink);
-  padding: 36px 36px 36px 44px;
-  border-left: 3px solid var(--mustard);
-  background: var(--bg-2);
-  margin: 28px 0;
-  max-width: 64ch;
-  position: relative;
-  border-radius: 0 6px 6px 0;
-}
-.pull-quote::before {
-  content: '"';
-  position: absolute;
-  top: 12px;
-  left: 16px;
-  font-size: 56px;
-  color: var(--mustard);
-  opacity: 0.5;
-  line-height: 1;
-  font-weight: 600;
-}
-.pull-quote cite {
-  display: block;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-style: normal;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  margin-top: 20px;
-  font-weight: 500;
-}
-
-/* Two-column blocks inside case (before/after) */
-.two-col {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin: 28px 0;
-}
-@media (max-width: 720px) {
-  .two-col { grid-template-columns: 1fr; gap: 18px; }
-}
-.two-col-item {
-  padding: 28px;
-  background: var(--bg-3);
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-}
-.two-col-item.warn { border-color: var(--terracotta-soft); background: linear-gradient(to bottom right, var(--bg-3), rgba(200, 84, 45, 0.04)); }
-.two-col-item.good { border-color: var(--navy-soft); background: linear-gradient(to bottom right, var(--bg-3), rgba(27, 58, 92, 0.04)); }
-.two-col-item h4 {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 500;
-  margin-bottom: 14px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-.two-col-item.warn h4 { color: var(--terracotta); }
-.two-col-item.good h4 { color: var(--navy); }
-.two-col-item p {
-  font-size: 14.5px;
-  color: var(--ink-2);
-  line-height: 1.6;
-}
-.two-col-item strong { color: var(--ink); }
-
-/* Inline link to external project */
-.external-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--mono);
-  font-size: 13px;
-  letter-spacing: 0.05em;
-  color: var(--terracotta);
-  border-bottom: 1px solid var(--terracotta-soft);
-  padding-bottom: 2px;
-  transition: all 0.2s var(--ease);
-}
-.external-link:hover {
-  color: var(--navy);
-  border-bottom-color: var(--navy);
-}
-.external-link::after { content: '↗'; font-size: 14px; }
-
-/* Findings/methodology cards (used in Case 3) */
-.finding-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 18px;
-  margin: 28px 0;
-}
-.finding-card {
-  background: var(--bg-3);
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  padding: 26px;
-  position: relative;
-  transition: all 0.3s var(--ease);
-}
-.finding-card:hover {
-  border-color: var(--navy);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(27, 58, 92, 0.08);
-}
-.finding-card .finding-num {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--terracotta);
-  letter-spacing: 0.15em;
-  font-weight: 500;
-  margin-bottom: 12px;
-}
-.finding-card h4 {
-  font-family: var(--serif);
-  font-size: 19px;
-  font-weight: 500;
-  line-height: 1.25;
-  margin-bottom: 12px;
-  color: var(--ink);
-  letter-spacing: -0.01em;
-}
-.finding-card p {
-  font-size: 14px;
-  color: var(--ink-2);
-  line-height: 1.55;
-}
-.finding-card .impact {
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--ink-3);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid var(--rule-light);
-}
-
-/* ============================================
-   RESEARCH SECTION
-   ============================================ */
-#research { background: var(--bg-2); }
-
-.research-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
-}
-.research-card {
-  padding: 32px;
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-  background: var(--bg-3);
-  transition: all 0.3s var(--ease);
-  position: relative;
-  overflow: hidden;
-}
-.research-card:hover {
-  border-color: var(--navy);
-  transform: translateY(-3px);
-  box-shadow: 0 12px 32px rgba(27, 58, 92, 0.1);
-}
-.research-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0;
-  width: 0; height: 2px;
-  background: var(--mustard);
-  transition: width 0.4s var(--ease);
-}
-.research-card:hover::before { width: 100%; }
-
-.research-type {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--terracotta);
-  margin-bottom: 18px;
-  font-weight: 500;
-}
-.research-title {
-  font-family: var(--serif);
-  font-size: 23px;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  margin-bottom: 14px;
-  color: var(--ink);
-}
-.research-desc {
-  font-size: 14.5px;
-  color: var(--ink-2);
-  line-height: 1.6;
-  margin-bottom: 22px;
-}
-.research-link {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--navy);
-  text-transform: uppercase;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 500;
-}
-.research-link:hover { color: var(--terracotta); }
-.research-link::after { content: '↗'; }
-
-/* ============================================
-   ABOUT
-   ============================================ */
-.about-wrap {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 80px;
-  align-items: start;
-}
-@media (max-width: 880px) {
-  .about-wrap { grid-template-columns: 1fr; gap: 48px; }
-}
-.about-prose {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(20px, 1.9vw, 26px);
-  line-height: 1.5;
-  letter-spacing: -0.005em;
-  color: var(--ink);
-}
-.about-prose p + p { margin-top: 1em; }
-.about-prose em {
-  font-style: italic;
-  color: var(--terracotta);
-}
-.about-prose strong { font-weight: 500; }
-
-.about-side {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-.about-card {
-  padding: 26px;
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  background: var(--bg-3);
-}
-.about-card h4 {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--terracotta);
-  margin-bottom: 16px;
-  font-weight: 500;
-}
-.about-card ul {
-  list-style: none;
-}
-.about-card li {
-  font-size: 14px;
-  color: var(--ink-2);
-  padding: 7px 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  line-height: 1.4;
-}
-.about-card li .year {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--ink-3);
-  white-space: nowrap;
-}
-.about-card li.headline { color: var(--ink); font-weight: 500; }
-
-/* Validation strip */
-.validation {
-  margin-top: 64px;
-  padding: 32px 36px;
-  border: 1px solid var(--mustard);
-  border-radius: 6px;
-  background: linear-gradient(to right, rgba(232, 181, 71, 0.12), rgba(232, 181, 71, 0.03));
-  display: flex;
-  gap: 28px;
-  align-items: center;
-}
-@media (max-width: 720px) {
-  .validation { flex-direction: column; align-items: flex-start; gap: 14px; padding: 28px; }
-}
-.validation-icon {
-  font-family: var(--serif);
-  font-size: 42px;
-  color: var(--mustard);
-  line-height: 1;
-  font-weight: 500;
-  font-style: italic;
-}
-.validation-text {
-  font-size: 15px;
-  color: var(--ink-2);
-  line-height: 1.6;
-}
-.validation-text strong { color: var(--ink); font-weight: 500; }
-
-/* ============================================
-   CONTACT
-   ============================================ */
-.contact {
-  padding: 140px var(--pad-x) 90px;
-  background: var(--bg-deep);
-  color: var(--ink-on-dark);
-}
-.contact-inner {
-  max-width: var(--max);
-  margin: 0 auto;
-}
-.contact .section-num { color: rgba(245,239,224,0.6); margin-bottom: 24px; }
-.contact-title {
-  font-family: var(--serif);
-  font-weight: 300;
-  font-size: clamp(48px, 7vw, 96px);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  margin-bottom: 56px;
-  max-width: 18ch;
-  color: var(--ink-on-dark);
-}
-.contact-title em { font-style: italic; color: var(--mustard); font-weight: 400; }
-
-.contact-links {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 28px;
-  padding-top: 44px;
-  border-top: 1px solid rgba(245,239,224,0.18);
-}
-.contact-link-item .label {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: rgba(245,239,224,0.55);
-  margin-bottom: 8px;
-}
-.contact-link-item a {
-  font-family: var(--serif);
-  font-size: 22px;
-  font-weight: 400;
-  color: var(--ink-on-dark);
-  border-bottom: 1px solid transparent;
-  transition: all 0.2s var(--ease);
-  display: inline-block;
-}
-.contact-link-item a:hover {
-  border-bottom-color: var(--mustard);
-  color: var(--mustard);
-}
-
-/* ============================================
-   FOOTER
-   ============================================ */
-.footer {
-  padding: 36px var(--pad-x);
-  background: var(--bg-deep);
-  border-top: 1px solid rgba(245,239,224,0.12);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: var(--mono);
-  font-size: 11px;
-  color: rgba(245,239,224,0.55);
-  letter-spacing: 0.05em;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-.footer a { color: rgba(245,239,224,0.55); }
-.footer a:hover { color: var(--mustard); }
-
-/* ============================================
-   LANG SWITCHING
-   ============================================ */
-[data-lang="en"] [lang="es"],
-[data-lang="es"] [lang="en"] { display: none; }
-
-/* ============================================
-   ENTRY ANIMATIONS
-   ============================================ */
-@keyframes riseIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.hero > * { animation: riseIn 0.8s var(--ease) both; }
-.hero-status { animation-delay: 0.1s; }
-.hero-title { animation-delay: 0.2s; }
-.hero-sub { animation-delay: 0.35s; }
-.hero-meta { animation-delay: 0.5s; }
-
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
-.reveal.in { opacity: 1; transform: translateY(0); }
-
-::selection { background: var(--mustard); color: var(--ink); }
+/* contact */
+.contact{border-top:1px solid var(--line);padding-top:56px;padding-bottom:40px}
+.contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,48px);letter-spacing:-.02em;margin:10px 0 24px;max-width:20ch}
+.contact .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media (max-width:760px){.contact .grid{grid-template-columns:1fr 1fr}}
+.contact a{text-decoration:none;font-family:var(--serif);font-size:18px;border-bottom:1px solid var(--line)}
+.contact a:hover{border-color:var(--accent);color:var(--accent)}
+footer{max-width:1180px;margin:0 auto;padding:20px 28px 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:var(--mono);font-size:11px;color:var(--mute)}
+footer button{background:none;border:0;font:inherit;color:var(--ink2);text-decoration:underline;cursor:pointer;padding:0}
+@media (max-width:640px){
+  :root{--H:min(56vh,360px)}
+  nav.top .links a.hide-s{display:none}
+  .book.on{width:calc(var(--H)*.62)}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:1ms!important}}
 </style>
 </head>
 <body>
-
-<!-- ============================================
-     NAV
-     ============================================ -->
-<nav class="nav">
-  <a href="#top" class="nav-brand">NICOLAS FERNANDEZ</a>
-  <div class="nav-links">
-    <a href="#work"><span lang="en">Work</span><span lang="es">Trabajo</span></a>
-    <a href="#research"><span lang="en">Research</span><span lang="es">Investigación</span></a>
-    <a href="#about"><span lang="en">About</span><span lang="es">Sobre mí</span></a>
-    <a href="#contact"><span lang="en">Contact</span><span lang="es">Contacto</span></a>
-    <button class="lang-switch" onclick="toggleLang()">
-      <span class="lang-en">EN / es</span>
-      <span class="lang-es" style="display:none;">en / ES</span>
-    </button>
-  </div>
+<nav class="top">
+  <span class="name">Nicolas Fernández</span>
+  <span class="links"><a href="#library">Library</a><a href="#contact">Contact</a><a class="hide-s" href="https://www.linkedin.com/in/nicolas-fernandez-a6596171" target="_blank" rel="noopener">LinkedIn ↗</a></span>
 </nav>
 
-<!-- ============================================
-     HERO
-     ============================================ -->
-<header class="hero" id="top">
-  <div class="hero-mark">
-    <div>2026</div>
-    <div>VALENCIA, SPAIN</div>
-    <div>SELECT OPPORTUNITIES</div>
+<header class="wrap open">
+  <div class="lbl">Applied AI &amp; Learning Architect · Spain</div>
+  <h1>I design learning systems where AI is part of the <em>architecture</em>, not an add-on.</h1>
+  <p class="lede">Ten years taking learning programs from discovery to scale, now focused on applied AI: I build the prototypes, write the evals that decide whether they work, and help the people who will use them, from teachers to senior leaders.</p>
+  <div class="facts">
+    <div><span class="lbl">Now</span><b>AI Learning Architect, Qlik</b></div>
+    <div><span class="lbl">Built</span><b>Ayni-IA, presented at UN COP29</b></div>
+    <div><span class="lbl">Scaled</span><b>Teacher programs in 10+ countries</b></div>
+    <div><span class="lbl">Research</span><b>PhD candidate, AI in adult learning</b></div>
   </div>
-
-  <div class="hero-status">
-    <span class="pulse"></span>
-    <span lang="en">Head of Learning · Learning Heroes</span>
-    <span lang="es">Head of Learning · Learning Heroes</span>
+  <div class="pillars">
+    <div><b>Learning design that scales</b>Programs, methods and trainer systems built on learning science.</div>
+    <div><b>Hands-on applied AI</b>Prototypes, chained skills, RAG assistants and LLM evaluation.</div>
+    <div><b>Evidence, not impressions</b>Expert reference sets, agreement baselines, mixed methods.</div>
   </div>
-
-  <h1 class="hero-title">
-    <span lang="en">Head of Learning,<br>building <em>AI-augmented</em><br><span class="underline">education systems.</span></span>
-    <span lang="es">Head of Learning,<br>construyo <em>sistemas educativos</em><br><span class="underline">aumentados con IA.</span></span>
-  </h1>
-
-  <p class="hero-sub">
-    <span lang="en">Ten years architecting learning experiences for adults at scale. <strong>Programs recognized by Chile's Ministry of Education and UNESCO.</strong> Author of <em>Education for the 21st Century</em>. Co-creator of Ayni-IA, presented at COP29. Currently completing a PhD in EdTech at Universidad de Sevilla on AI for adult learning.</span>
-    <span lang="es">Diez años diseñando experiencias de aprendizaje para adultos a escala. <strong>Programas reconocidos por el Ministerio de Educación de Chile y respaldados por UNESCO.</strong> Autor de <em>Educación para el siglo XXI</em>. Co-creador de Ayni-IA, presentado en la COP29. Cursando un doctorado en EdTech en la Universidad de Sevilla sobre IA en aprendizaje adulto.</span>
-  </p>
-
-  <div class="hero-meta">
-    <div class="hero-meta-item">
-      <div class="label"><span lang="en">Experience</span><span lang="es">Experiencia</span></div>
-      <div class="value big">10<small>yr+</small></div>
-    </div>
-    <div class="hero-meta-item">
-      <div class="label"><span lang="en">Adults trained</span><span lang="es">Adultos formados</span></div>
-      <div class="value big">1,000<small>+</small></div>
-    </div>
-    <div class="hero-meta-item">
-      <div class="label"><span lang="en">Countries reached</span><span lang="es">Países alcanzados</span></div>
-      <div class="value big">11</div>
-    </div>
-    <div class="hero-meta-item">
-      <div class="label"><span lang="en">Currently</span><span lang="es">Actualmente</span></div>
-      <div class="value">PhD(c) · Learning Heroes</div>
-    </div>
-  </div>
+  <div class="cta"><a class="btn" href="#library">Open the library ↓</a><a class="btn ghost" href="mailto:nicolas.fh.psy@gmail.com">Email me</a></div>
 </header>
 
-<!-- ============================================
-     WORK / CASES
-     ============================================ -->
-<section id="work">
-  <div class="section-inner">
-    <div class="section-head">
-      <div><div class="section-num">— 01 / Work</div></div>
-      <h2 class="section-title">
-        <span lang="en">Four cases. Each one solves a <em>different</em> problem.</span>
-        <span lang="es">Cuatro casos. Cada uno resuelve un problema <em>diferente</em>.</span>
-      </h2>
-    </div>
-
-<!-- ============================================
-         CASE 1 · PROFES EN RED
-         ============================================ -->
-    <article class="case reveal">
-      <div class="case-aside">
-        <div class="case-num">01</div>
-        <div class="case-tags">
-          <span class="case-tag">ADDIE</span>
-          <span class="case-tag">Mixed Methods</span>
-          <span class="case-tag">LATAM</span>
-          <span class="case-tag">Pre-Post · t-test</span>
-        </div>
-        <div class="case-period">2020 — 2025 · Fundación Caserta</div>
-      </div>
-
-      <div class="case-body">
-        <h3 class="case-title">Profes en Red</h3>
-        <p class="case-tagline">
-          <span lang="en">An online teacher training program empowering 21st-century educators across Latin America. From 50-teacher pilot to 227+ inscribed per cohort across 11 countries, sustained through 10 consecutive iterations with statistically significant pre-post gains.</span>
-          <span lang="es">Un programa online de formación docente para educadores del siglo XXI en Latinoamérica. De un piloto de 50 docentes a 227+ inscritos por cohorte en 11 países, sostenido durante 10 iteraciones consecutivas con ganancias pre-post estadísticamente significativas.</span>
-        </p>
-
-        <img src="Image1.png" alt="Informe de Resultados PER v9 — December 2024" class="case-image">
-        <div class="case-image-caption">Informe de Resultados PER v9 — Director of Research at Filantropia Cortés Solari</div>
-
-        <div class="metrics-row">
-          <div class="metric"><div class="num">227<small style="font-size:0.5em;">+</small></div><div class="label"><span lang="en">Participants per cohort (v9)</span><span lang="es">Participantes por cohorte (v9)</span></div></div>
-          <div class="metric"><div class="num alt-1">+20%</div><div class="label"><span lang="en">Avg. self-efficacy lift</span><span lang="es">Mejora autoeficacia</span></div></div>
-          <div class="metric"><div class="num alt-2">11</div><div class="label"><span lang="en">LATAM countries</span><span lang="es">Países LATAM</span></div></div>
-          <div class="metric"><div class="num alt-3">10</div><div class="label"><span lang="en">Active iterations</span><span lang="es">Iteraciones activas</span></div></div>
-        </div>
-
-        <div class="case-block">
-          <div class="block-label"><span lang="en">Context</span><span lang="es">Contexto</span></div>
-          <div class="block-content">
-            <p><span lang="en">Fundación Caserta is a Chilean non-profit advancing educational transformation through the <strong>Mapa del Desarrollo Humano</strong> framework (seven levels, four dimensions). They had piloted an online teacher training program with 50 educators on Google Classroom, but the second version needed a full rebuild: the institutional framework had no visible connection to module content, mentorships had no structure, evaluation tools were missing, and content was plain text without multimedia. <strong>The constraint: the organization could only work with free Google tools.</strong></span>
-            <span lang="es">La Fundación Caserta es una ONG chilena dedicada a la transformación educativa a través del <strong>Mapa del Desarrollo Humano</strong> (siete niveles, cuatro dimensiones). Habían piloteado un programa online de formación docente con 50 educadores en Google Classroom, pero la segunda versión necesitaba ser reconstruida por completo: el marco institucional no se conectaba con el contenido de los módulos, las mentorías carecían de estructura, no había instrumentos de evaluación y el contenido era texto plano sin multimedia. <strong>La restricción: la organización solo podía trabajar con herramientas gratuitas de Google.</strong></span></p>
-          </div>
-
-          <img src="Image2.png" alt="Mapa del Desarrollo Humano - Caserta framework" class="case-image">
-          <div class="case-image-caption">Mapa del Desarrollo Humano — Caserta's institutional framework</div>
-        </div>
-
-        <div class="case-block">
-          <div class="block-label"><span lang="en">My role</span><span lang="es">Mi rol</span></div>
-          <div class="block-content">
-            <p><span lang="en">Director of Research & Learning. Owned the full redesign across three streams: <strong>course design</strong> (audit + new architecture + 8 thematic modules), <strong>leadership and coaching</strong> (oversaw implementation, led the facilitator team with coaching mindset), and <strong>evaluation research</strong> (built mixed-method instruments measuring impact through pre/post analysis with paired-sample t-tests, qualitative thematic insights, and continuous feedback).</span>
-            <span lang="es">Director de Investigación y Aprendizaje. Lideré el rediseño completo en tres frentes: <strong>diseño curricular</strong> (audit + nueva arquitectura + 8 módulos temáticos), <strong>liderazgo y coaching</strong> (supervisión de implementación, conducción del equipo de facilitadores con enfoque de coaching) y <strong>evaluación e investigación</strong> (instrumentos mixed-method con pre/post pareado t-test, análisis temático cualitativo y feedback continuo).</span></p>
-          </div>
-        </div>
-
-        <div class="case-block">
-          <div class="block-label"><span lang="en">Process · ADDIE applied</span><span lang="es">Proceso · ADDIE aplicado</span></div>
-          <ul class="case-list">
-            <li><strong>Analysis.</strong> <span lang="en">Stakeholder diagnostic identified four challenge areas: framework disconnection, unstructured mentorships, evaluation gap, content delivery issues. Needs assessment grounded in UNESCO E2030, OECD Future of Education 2030/2040, and regional teacher data.</span><span lang="es">Diagnóstico con stakeholders identificó cuatro áreas críticas: desconexión del marco, mentorías sin estructura, falta de evaluación, problemas de delivery. Needs assessment basado en UNESCO E2030, OECD Future of Education 2030/2040 y datos regionales docentes.</span></li>
-            <li><strong>Design.</strong> <span lang="en">Reframed learning objectives. Eight modules thematically structured with storytelling as connective tissue. <em>Spiral learning architecture</em> (early concepts reappear in deeper forms). Dual format: synchronous mentorships + asynchronous self-paced.</span><span lang="es">Replanteamiento de objetivos. Ocho módulos temáticos con storytelling como hilo conector. <em>Arquitectura en espiral</em> (los conceptos tempranos reaparecen en formas más profundas). Doble formato: mentorías sincrónicas + asincrónico autónomo.</span></li>
-            <li><strong>Development.</strong> <span lang="en">Module guides applying chunking and cognitive load principles. Microlearning videos crafted specifically for the audience. Spotify podcast curation as informal channel. Facilitator guides, rubrics, session templates.</span><span lang="es">Guías de módulo aplicando chunking y carga cognitiva. Microvideos creados específicamente para la audiencia. Curaduría de podcasts en Spotify como canal informal. Guías de facilitador, rúbricas, plantillas de sesión.</span></li>
-            <li><strong>Implementation.</strong> <span lang="en">Weekly supervision of mentorships. Mid-term surveys feeding agile adjustments. Follow-up coaching for facilitators.</span><span lang="es">Supervisión semanal de mentorías. Encuestas mid-term alimentando ajustes ágiles. Coaching de seguimiento para facilitadores.</span></li>
-            <li><strong>Evaluation.</strong> <span lang="en">Mixed-method instruments: pre/mid/post Google Forms with quantitative tracking and open-ended capture. <em>Paired-sample t-tests (one-tailed)</em> and thematic analysis of reflections. Self-efficacy chosen as the outcome variable, aligned with the institution's holistic approach.</span><span lang="es">Instrumentos mixed-method: formularios pre/mid/post con tracking cuantitativo y captura abierta. <em>T-tests pareados (una cola)</em> y análisis temático de reflexiones. Autoeficacia como variable de resultado, alineada con el enfoque holístico institucional.</span></li>
-          </ul>
-
-          <div class="artifact-grid">
-            <div>
-              <img src="Image3.png" alt="Learning Journey Map - 8 thematic modules" class="case-image" style="margin: 0;">
-              <div class="case-image-caption" style="margin-top: 8px;">Learning Journey Map — 8 thematic modules</div>
-            </div>
-            <div>
-              <img src="Image4.png" alt="Module Learner Journey - 4 steps + 2 viewpoints" class="case-image" style="margin: 0;">
-              <div class="case-image-caption" style="margin-top: 8px;">Module Journey — 4 steps + 2 viewpoints</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="case-block">
-          <div class="block-label"><span lang="en">Outcome — v9 results</span><span lang="es">Resultado — v9</span></div>
-          <div class="block-content">
-            <p><span lang="en">From 471 applicants the program inscribed 227 educators across 11 LATAM countries (Chile 31%, Argentina 11%, Colombia 11%, México 11%, others). Average age 42, 70% women, 78% K-12 classroom teachers. <strong>Paired-sample t-tests showed statistically significant pre-post gains across all 11 measured competencies</strong>, with the largest lifts in <em>Belonging to the teacher network (29%)</em> and <em>Digital Pedagogical Innovation (29%)</em>. Overall satisfaction 6.78/7. 25%+ of new participants arrive through alumni referrals. Most cited insight in qualitative analysis: the institutional framework itself, originally the disconnection point.</span>
-            <span lang="es">De 471 postulantes el programa inscribió 227 educadores en 11 países LATAM (Chile 31%, Argentina 11%, Colombia 11%, México 11%, otros). Edad promedio 42 años, 70% mujeres, 78% docentes K-12. <strong>Los t-tests pareados mostraron ganancias pre-post estadísticamente significativas en las 11 competencias medidas</strong>, con las mayores subidas en <em>Pertenencia a red docente (29%)</em> e <em>Innovación pedagógica digital (29%)</em>. Satisfacción general 6.78/7. 25%+ de nuevos participantes llegan por recomendación de egresados. Insight más citado en el análisis cualitativo: el propio marco institucional, originalmente el punto de desconexión.</span></p>
-          </div>
-
-          <img src="Image5.png" alt="PRE-POST Comparison v9" class="case-image">
-          <div class="case-image-caption">PRE-POST Comparison v9 — paired-sample t-test, one-tailed, all gains significant</div>
-
-          <div class="artifact-grid">
-            <div>
-              <img src="Image6.png" alt="Country distribution - 11 LATAM countries" class="case-image" style="margin: 0;">
-              <div class="case-image-caption" style="margin-top: 8px;">11 LATAM countries represented</div>
-            </div>
-            <div>
-              <img src="Image7.png" alt="Sello Caserta - qualitative word cloud" class="case-image" style="margin: 0;">
-              <div class="case-image-caption" style="margin-top: 8px;">Qualitative analysis — Sello Caserta</div>
-            </div>
-          </div>
-
-          <div class="pull-quote">
-            <span lang="en">(The program) has meant a before and after in my teaching work. The unforgettable experience and this interweaving with all the teachers of Latin America enriches my entire future as a teacher.</span>
-            <span lang="es">(El programa) ha significado un antes y un después en mi labor docente. La experiencia inolvidable y este entretejido con todos los docentes de Latinoamérica enriquece todo mi futuro como educadora.</span>
-            <cite>Veruska Simón · Venezuela · 9ª versión</cite>
-          </div>
-        </div>
-
-        <div class="case-block">
-          <div class="block-label"><span lang="en">What I learned</span><span lang="es">Qué aprendí</span></div>
-          <div class="block-content">
-            <p><span lang="en"><strong>Design within constraints sparks innovation.</strong> Working with Google's free toolkit forced modular thinking, clarity, and creative structuring that ended up being pedagogical advantages, not limitations. <strong>Evaluation must be purpose-built.</strong> Off-the-shelf tools fell short, but custom mixed-method instruments aligned with learning goals produced meaningful, statistically defensible insights. <strong>Mentorship is central, not peripheral.</strong> Weekly group and individual coaching weren't add-ons; they were the pedagogical anchors that sustained reflection and transformation across all cohorts.</span>
-            <span lang="es"><strong>Diseñar bajo restricciones detona innovación.</strong> Trabajar con el toolkit gratuito de Google forzó pensamiento modular, claridad y estructuración creativa que terminaron siendo ventajas pedagógicas, no limitaciones. <strong>La evaluación debe ser purpose-built.</strong> Las herramientas estándar se quedan cortas, pero los instrumentos mixed-method a medida alineados con objetivos producen insights válidos y estadísticamente defendibles. <strong>La mentoría es central, no periférica.</strong> El coaching grupal e individual semanal no fueron add-ons; fueron los anclajes pedagógicos que sostuvieron la reflexión y transformación a través de todas las cohortes.</span></p>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- ============================================
-         CASE 2 · AYNI-IA
-         ============================================ -->
-    <article class="case reveal">
-      <div class="case-aside">
-        <div class="case-num">02</div>
-        <div class="case-tags">
-          <span class="case-tag">Generative AI</span>
-          <span class="case-tag">RAG</span>
-          <span class="case-tag">Product</span>
-          <span class="case-tag">UN COP29</span>
-        </div>
-        <div class="case-period">2023 — 2024 · Fundación Caserta</div>
-      </div>
-
-      <div class="case-body">
-        <h3 class="case-title">Ayni-IA</h3>
-        <p class="case-tagline">
-          <span lang="en">A generative AI assistant for Latin American teachers. Hyper-personalized lesson planning, emotional support, and pedagogical innovation. Piloted inside Profes en Red. Presented at the UN COP29 Climate Conference.</span>
-          <span lang="es">Un asistente de IA generativa para docentes latinoamericanos. Planificación hiper-personalizada, apoyo emocional, innovación pedagógica. Piloteado dentro de Profes en Red. Presentado en la Conferencia Climática COP29 de la ONU.</span>
-        </p>
-
-        <div class="artifact">
-          <img src="Image8.png" alt="Ayni">
-          <div class="artifact-desc">Ayni-IA — official banner. Pre-Columbian iconography meets generative AI for Latin American educators. Live product at ayni-ia.com.</div>
-        </div>
-
-        <p style="margin-bottom: 32px;">
-          <a href="https://ayni-ia.com/" target="_blank" rel="noopener" class="external-link">
-            <span lang="en">Visit ayni-ia.com</span><span lang="es">Visitar ayni-ia.com</span>
-          </a>
-          &nbsp;&nbsp;
-          <a href="https://www.youtube.com/watch?v=A-bOKz4ybTg&t=12902s" target="_blank" rel="noopener" class="external-link">
-            <span lang="en">Watch COP29 presentation</span><span lang="es">Ver presentación COP29</span>
-          </a>
-        </p>
-
-        <div class="metrics-row">
-          <div class="metric"><div class="num">200</div><div class="label"><span lang="en">Teachers surveyed</span><span lang="es">Docentes encuestados</span></div></div>
-          <div class="metric"><div class="num alt-1">+20%</div><div class="label"><span lang="en">AI disposition lift</span><span lang="es">Mejora disposición IA</span></div></div>
-          <div class="metric"><div class="num alt-2">+25%</div><div class="label"><span lang="en">Tech confidence</span><span lang="es">Confianza tecnológica</span></div></div>
-          <div class="metric"><div class="num alt-3">UN</div><div class="label">COP29 · 2024</div></div>
-        </div>
-
-        <div class="case-block">
-          <div class="block-label"><span lang="en">Context</span><span lang="es">Contexto</span></div>
-          <div class="block-content">
-            <p><span lang="en">Profes en Red was scaling, but a structural challenge remained: <strong>generic content cannot match the diversity of contexts that Latin American teachers operate in.</strong> A rural school in Bolivia, an inclusive classroom in Argentina, and an urban institute in Mexico need radically different lesson plans, even on the same topic. The team began exploring whether generative AI could deliver pedagogical hyper-personalization at scale, without losing the institutional framework's coherence.</span>
-            <span lang="es">Profes en Red estaba escalando, pero quedaba un reto estructural: <strong>el contenido genérico no puede igualar la diversidad de contextos en los que operan los docentes latinoamericanos.</strong> Una escuela rural en Bolivia, una sala inclusiva en Argentina y un instituto urbano en México necesitan planes de clase radicalmente distintos incluso sobre el mismo tema. El equipo empezó a explorar si la IA generativa podía entregar hiper-personalización pedagógica a escala, sin perder la coherencia del marco institucional.</span></p>
-          </div>
-        </div>
-
-        <div class="case-block">
-          <div class="block-label"><span lang="en">My role</span><span lang="es">Mi rol</span></div>
-          <div class="block-content">
-            <p><span lang="en">Co-creator. Led the <em>pedagogical architecture</em> and human-centered research that anchored the product. Worked with the technical team on <strong>RAG pipelines (Retrieval-Augmented Generation)</strong> to ground the assistant in Caserta's institutional documents, adult learning theory, and curated Latin American pedagogical sources. Defined success metrics and led the user research validating teacher disposition shifts.</span>
-            <span lang="es">Co-creador. Lideré la <em>arquitectura pedagógica</em> y el research centrado en el ser humano que anclaron el producto. Trabajé con el equipo técnico en <strong>pipelines RAG (Retrieval-Augmented Generation)</strong> para anclar el asistente en los documentos institucionales de Caserta, la teoría de aprendizaje adulto y fuentes pedagógicas latinoamericanas curadas. Definí métricas de éxito y conduje el research de usuario que validó los cambios de disposición docente.</span></p>
-          </div>
-        </div>
-
-        <div class="case-block">
-          <div class="block-label"><span lang="en">What Ayni-IA does</span><span lang="es">Qué hace Ayni-IA</span></div>
-          <ul class="case-list">
-            <li><strong><span lang="en">Hyper-personalized lesson planning.</span><span lang="es">Planificación hiper-personalizada.</span></strong> <span lang="en">A teacher describes their classroom context, learning goal, and constraints; Ayni produces a lesson plan grounded in Caserta's framework and adapted to that specific setting.</span><span lang="es">Un docente describe el contexto de su aula, el objetivo de aprendizaje y las restricciones; Ayni produce un plan de clase fundamentado en el marco Caserta y adaptado a ese entorno específico.</span></li>
-            <li><strong><span lang="en">Socio-emotional support.</span><span lang="es">Apoyo socioemocional.</span></strong> <span lang="en">Conversational space for teachers to process classroom challenges with evidence-based emotional regulation frameworks.</span><span lang="es">Espacio conversacional para que los docentes procesen desafíos de aula con marcos de regulación emocional basados en evidencia.</span></li>
-            <li><strong><span lang="en">Pedagogical innovation prompts.</span><span lang="es">Prompts de innovación pedagógica.</span></strong> <span lang="en">Surfaces methodologies (project-based learning, design thinking for kids, gamification) appropriate to the teacher's level and confidence.</span><span lang="es">Surface metodologías (aprendizaje por proyectos, design thinking para niños, gamificación) apropiadas al nivel y confianza del docente.</span></li>
-            <li><strong><span lang="en">Activity tracking.</span><span lang="es">Seguimiento de actividad.</span></strong> <span lang="en">Lightweight metrics on engagement patterns, recurring questions, and unmet needs feeding back into program design decisions.</span><span lang="es">Métricas ligeras sobre patrones de engagement, preguntas recurrentes y necesidades no cubiertas, que alimentan las decisiones de diseño del programa.</span></li>
-          </ul>
-        </div>
-
-        <div class="case-block">
-          <div class="block-label"><span lang="en">Outcome and recognition</span><span lang="es">Resultado y reconocimiento</span></div>
-          <div class="block-content">
-            <p><span lang="en">Across a sample of 200 teachers surveyed during the Profes en Red pilot integration, disposition toward AI in education shifted upward by ~20%, and confidence in adopting new technologies rose by ~25%. <strong>Ayni-IA was presented at the United Nations COP29 Climate Conference in 2024</strong>, framed as a case study of how AI can serve adult education in the Global South without displacing teachers or institutional frameworks.</span>
-            <span lang="es">En una muestra de 200 docentes encuestados durante la integración piloto con Profes en Red, la disposición hacia la IA en educación mejoró ~20% y la confianza para adoptar nuevas tecnologías subió ~25%. <strong>Ayni-IA fue presentado en la Conferencia COP29 de la ONU en 2024</strong>, planteado como un caso de estudio sobre cómo la IA puede servir a la educación adulta en el Sur Global sin desplazar a los docentes ni a los marcos institucionales.</span></p>
-          </div>
-        </div>
-
-        <div class="case-block">
-          <div class="block-label"><span lang="en">What I learned</span><span lang="es">Qué aprendí</span></div>
-          <div class="block-content">
-            <p><span lang="en"><strong>RAG is a pedagogical decision, not a technical one.</strong> The quality of an AI tutor depends almost entirely on what you ground it in. Choosing Caserta's framework + curated regional sources, instead of letting the model speak from general training data, was the move that made teachers trust it. <strong>Teachers don't want AI that replaces them; they want AI that gives them back time and confidence.</strong> The product worked because it sat next to the teacher, not in front of the student.</span>
-            <span lang="es"><strong>RAG es una decisión pedagógica, no técnica.</strong> La calidad de un tutor IA depende casi por completo de en qué lo anclas. Elegir el marco Caserta + fuentes regionales curadas, en lugar de dejar que el modelo hable desde su entrenamiento general, fue lo que hizo que los docentes confiaran en él. <strong>Los docentes no quieren IA que los reemplace; quieren IA que les devuelva tiempo y confianza.</strong> El producto funcionó porque se sentó al lado del docente, no frente al estudiante.</span></p>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- ============================================
-         CASE 3 · METHODOLOGICAL DIAGNOSTIC (LH-ANONYMIZED)
-         ============================================ -->
-    <article class="case reveal">
-      <div class="case-aside">
-        <div class="case-num">03</div>
-        <div class="case-tags">
-          <span class="case-tag">Construct Validity</span>
-          <span class="case-tag">Psychometrics</span>
-          <span class="case-tag">NPS</span>
-          <span class="case-tag">Diagnostic</span>
-        </div>
-        <div class="case-period">2026 · Fast-paced EdTech (B2B Spain)</div>
-      </div>
-
-      <div class="case-body">
-        <h3 class="case-title">
-          <span lang="en">Auditing the validity of the student voice</span>
-          <span lang="es">Auditando la validez de la voz del alumno</span>
-        </h3>
-        <p class="case-tagline">
-          <span lang="en">A methodological diagnostic of the post-session survey at a fast-paced B2B EdTech. Four validity threats identified, four corrections proposed, and a redesigned instrument architecture that turns student-voice data into a reliable decision tool.</span>
-          <span lang="es">Un diagnóstico metodológico de la encuesta post-sesión en una EdTech B2B fast-paced. Cuatro amenazas a la validez identificadas, cuatro correcciones propuestas, y una arquitectura de instrumento rediseñada que convierte la voz del alumno en una herramienta de decisión confiable.</span>
-        </p>
-
-        <div class="metrics-row">
-          <div class="metric"><div class="num">4</div><div class="label"><span lang="en">Validity threats identified</span><span lang="es">Amenazas de validez</span></div></div>
-          <div class="metric"><div class="num alt-1">3</div><div class="label"><span lang="en">Triangulation pillars</span><span lang="es">Pilares de triangulación</span></div></div>
-          <div class="metric"><div class="num alt-2">NPS</div><div class="label"><span lang="en">North-star standardized</span><span lang="es">North-star estandarizado</span></div></div>
-          <div class="metric"><div class="num alt-3">N</div><div class="label"><span lang="en">Verticals harmonized</span><span lang="es">Verticales armonizados</span></div></div>
-        </div>
-
-        <div class="case-block">
-          <div class="block-label"><span lang="en">Context</span><span lang="es">Contexto</span></div>
-          <div class="block-content">
-            <p><span lang="en">In a fast-growing EdTech delivering live and recorded programs across multiple verticals, the post-session survey was the primary mechanism for capturing the student voice. The instrument had grown organically across teams, with items added over time and no central authority enforcing measurement integrity. <strong>The data was being used to make decisions about facilitators, programs, and content investment — but the instrument itself had never been audited for validity or reliability.</strong> As Head of Learning, I made this audit a P0 priority.</span>
-            <span lang="es">En una EdTech de alto crecimiento que entrega programas en vivo y grabados en múltiples verticales, la encuesta post-sesión era el mecanismo principal para capturar la voz del alumno. El instrumento había crecido orgánicamente entre equipos, con ítems añadidos en el tiempo y sin una autoridad central que velara por la integridad de la medición. <strong>Los datos se estaban usando para tomar decisiones sobre formadores, programas e inversión en contenido — pero el instrumento mismo nunca había sido auditado por validez ni confiabilidad.</strong> Como Head of Learning, prioricé esta auditoría como P0.</span></p>
-          </div>
-        </div>
-
-        <div class="case-block">
-          <div class="block-label"><span lang="en">My role</span><span lang="es">Mi rol</span></div>
-          <div class="block-content">
-            <p><span lang="en">Head of Learning. Led the diagnostic and redesign autonomously, applying psychometric principles from my training in social research methods and adult learning research. Output: a documented methodological analysis presented to leadership, with operationalized recommendations and a roadmap for instrument rollout.</span>
-            <span lang="es">Head of Learning. Conduje el diagnóstico y rediseño de forma autónoma, aplicando principios psicométricos de mi formación en métodos de investigación social e investigación en aprendizaje adulto. Output: un análisis metodológico documentado presentado a leadership, con recomendaciones operacionalizadas y una hoja de ruta para el rollout del instrumento.</span></p>
-          </div>
-        </div>
-
-        <div class="case-block">
-          <div class="block-label"><span lang="en">The four findings</span><span lang="es">Los cuatro hallazgos</span></div>
-          <div class="block-content">
-            <p style="margin-bottom: 8px;"><span lang="en">A systematic review of every item against validity and reliability criteria surfaced four distinct threats compromising the instrument's ability to capture what it claimed to measure.</span><span lang="es">Una revisión sistemática de cada ítem contra criterios de validez y confiabilidad reveló cuatro amenazas distintas que comprometían la capacidad del instrumento de capturar lo que decía medir.</span></p>
-          </div>
-
-          <div class="finding-grid">
-            <div class="finding-card">
-              <div class="finding-num">FINDING 01</div>
-              <h4><span lang="en">Order bias</span><span lang="es">Sesgo de orden</span></h4>
-              <p><span lang="en">Items appeared in a fixed sequence that primed respondents toward earlier topics. Late-position items received systematically lower engagement, distorting comparative metrics across constructs.</span><span lang="es">Los ítems aparecían en secuencia fija que cebaba a los respondentes hacia temas tempranos. Los ítems en posición tardía recibían engagement sistemáticamente menor, distorsionando las métricas comparativas entre constructos.</span></p>
-              <div class="impact"><span lang="en">Threat: scale comparability</span><span lang="es">Amenaza: comparabilidad de escala</span></div>
-            </div>
-            <div class="finding-card">
-              <div class="finding-num">FINDING 02</div>
-              <h4><span lang="en">Double negation</span><span lang="es">Doble negación</span></h4>
-              <p><span lang="en">Several items contained negatively-worded statements paired with agreement scales, producing cognitive load that introduced response noise. Respondents agreed with statements that contradicted their actual intent.</span><span lang="es">Varios ítems contenían formulaciones negadas en combinación con escalas de acuerdo, produciendo carga cognitiva que introducía ruido. Los respondentes acordaban con afirmaciones que contradecían su intención real.</span></p>
-              <div class="impact"><span lang="en">Threat: response validity</span><span lang="es">Amenaza: validez de respuesta</span></div>
-            </div>
-            <div class="finding-card">
-              <div class="finding-num">FINDING 03</div>
-              <h4><span lang="en">Scale asymmetry</span><span lang="es">Asimetría de escalas</span></h4>
-              <p><span lang="en">Different items used different response scales (1-5, 1-7, 1-10) within the same survey. Averaging across them as if they were comparable produced misleading composite scores.</span><span lang="es">Distintos ítems usaban distintas escalas (1-5, 1-7, 1-10) dentro de la misma encuesta. Promediar a través de ellos como si fueran comparables producía puntajes compuestos engañosos.</span></p>
-              <div class="impact"><span lang="en">Threat: aggregation integrity</span><span lang="es">Amenaza: integridad de agregación</span></div>
-            </div>
-            <div class="finding-card">
-              <div class="finding-num">FINDING 04</div>
-              <h4><span lang="en">Construct validity</span><span lang="es">Validez de constructo</span></h4>
-              <p><span lang="en">Items intended to measure distinct constructs (facilitator quality, content relevance, perceived learning) were operationally entangled — a single item conflated multiple dimensions, making it impossible to attribute variance to a specific source.</span><span lang="es">Ítems pensados para medir constructos distintos (calidad del formador, relevancia del contenido, aprendizaje percibido) estaban operacionalmente entrelazados — un solo ítem confundía múltiples dimensiones, haciendo imposible atribuir varianza a una fuente específica.</span></p>
-              <div class="impact"><span lang="en">Threat: causal interpretation</span><span lang="es">Amenaza: interpretación causal</span></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="case-block">
-          <div class="block-label"><span lang="en">The redesign — triangulation architecture</span><span lang="es">El rediseño — arquitectura de triangulación</span></div>
-          <div class="block-content">
-            <p><span lang="en">Rather than patching items one by one, I proposed a structural redesign anchored in <em>triangulation across three independent signals</em>: a standardized north-star metric (NPS), construct-specific items grouped in coherent blocks, and open-ended qualitative comments analyzed thematically. Each signal compensates the weaknesses of the others.</span>
-            <span lang="es">En lugar de parchar ítems uno por uno, propuse un rediseño estructural anclado en <em>triangulación de tres señales independientes</em>: una métrica north-star estandarizada (NPS), ítems específicos por constructo agrupados en bloques coherentes, y comentarios abiertos cualitativos analizados temáticamente. Cada señal compensa las debilidades de las otras.</span></p>
-          </div>
-
-          <div class="two-col">
-            <div class="two-col-item warn">
-              <h4><span lang="en">Before</span><span lang="es">Antes</span></h4>
-              <p><span lang="en">A single instrument with mixed scales, ambiguous items, fixed item order, and overlapping constructs. Composite scores treated as definitive. Decisions made on questionable data.</span><span lang="es">Un instrumento único con escalas mixtas, ítems ambiguos, orden fijo y constructos solapados. Puntajes compuestos tratados como definitivos. Decisiones basadas en datos cuestionables.</span></p>
-            </div>
-            <div class="two-col-item good">
-              <h4><span lang="en">After</span><span lang="es">Después</span></h4>
-              <p><span lang="en">Three-pillar triangulation: standardized NPS as north-star, construct-grouped Likert blocks with unified scale, and open-ended comments. Each signal validates the others. Decisions made on convergent evidence.</span><span lang="es">Triangulación de tres pilares: NPS estandarizado como north-star, bloques Likert agrupados por constructo con escala unificada, y comentarios abiertos. Cada señal valida las otras. Decisiones basadas en evidencia convergente.</span></p>
-            </div>
-          </div>
-
-          <div class="artifact">
-            <img src="Image9.png" alt="Evaluation">
-            <div class="artifact-desc">Triangulation architecture diagram — NPS + construct blocks + qualitative comments converging into one decision layer.</div>
-          </div>
-        </div>
-
-        <div class="case-block">
-          <div class="block-label"><span lang="en">Outcome</span><span lang="es">Resultado</span></div>
-          <div class="block-content">
-            <p><span lang="en">The methodological diagnostic and redesign proposal was approved at leadership level and is rolling out across active verticals. For the first time, the organization has a measurement system whose claims it can defend. The new architecture informs decisions on program iteration, facilitator development, and content investment — and, critically, makes <em>cross-vertical comparisons defensible</em> for the first time.</span>
-            <span lang="es">El diagnóstico metodológico y la propuesta de rediseño fueron aprobados a nivel leadership y están en rollout en las verticales activas. Por primera vez, la organización tiene un sistema de medición cuyas afirmaciones puede defender. La nueva arquitectura informa decisiones sobre iteración de programas, desarrollo de formadores e inversión en contenido — y, críticamente, hace <em>las comparaciones cross-vertical defendibles</em> por primera vez.</span></p>
-          </div>
-        </div>
-
-        <div class="case-block">
-          <div class="block-label"><span lang="en">What I learned</span><span lang="es">Qué aprendí</span></div>
-          <div class="block-content">
-            <p><span lang="en"><strong>Data governance is a learning-design problem disguised as an ops problem.</strong> If you don't agree on what learning is, you can't agree on how to measure it, and you can't make institutional decisions about it. Centralizing the conversation at the construct-definition layer — not at the dashboard layer — was the move that unlocked alignment. <strong>NPS is necessary but not sufficient.</strong> It's a coordination metric across teams, but it cannot substitute construct-specific indicators that actually inform pedagogical iteration. <strong>Methodological rigor is a leadership skill.</strong> The Head of Learning who can name a validity threat changes how the whole organization treats its data.</span>
-            <span lang="es"><strong>La gobernanza de datos es un problema de diseño instruccional disfrazado de problema de ops.</strong> Si no acuerdan qué es el aprendizaje, no pueden acordar cómo medirlo, y no pueden tomar decisiones institucionales al respecto. Centralizar la conversación en la capa de definición de constructos — no en la del dashboard — fue lo que destrabó el alineamiento. <strong>NPS es necesario pero no suficiente.</strong> Es una métrica de coordinación entre equipos, pero no puede sustituir los indicadores específicos de constructo que realmente informan la iteración pedagógica. <strong>El rigor metodológico es una habilidad de liderazgo.</strong> El Head of Learning que puede nombrar una amenaza de validez cambia cómo toda la organización trata sus datos.</span></p>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- ============================================
-         CASE 4 · PATH TO MASTERY
-         ============================================ -->
-    <article class="case reveal">
-      <div class="case-aside">
-        <div class="case-num">04</div>
-        <div class="case-tags">
-          <span class="case-tag">Talent System</span>
-          <span class="case-tag">Coaching</span>
-          <span class="case-tag">Train-the-Trainer</span>
-          <span class="case-tag">5 yrs</span>
-        </div>
-        <div class="case-period">2020 — 2025 · Fundación Caserta</div>
-      </div>
-
-      <div class="case-body">
-        <h3 class="case-title">
-          <span lang="en">Path to Mastery — building a facilitator pool from scratch</span>
-          <span lang="es">Path to Mastery — construir un pool de formadores desde cero</span>
-        </h3>
-        <p class="case-tagline">
-          <span lang="en">Five years architecting and running a talent system for facilitators at Fundación Caserta. From a 4-person internal team to a 12-person hybrid pool sustaining 10 consecutive iterations of Profes en Red and adjacent programs.</span>
-          <span lang="es">Cinco años diseñando y operando un sistema de talento para formadores en Fundación Caserta. De un equipo interno de 4 personas a un pool híbrido de 12 que sostuvo 10 iteraciones consecutivas de Profes en Red y programas adyacentes.</span>
-        </p>
-
-        <div class="metrics-row">
-          <div class="metric"><div class="num">4 → 12</div><div class="label"><span lang="en">Pool growth (5 yrs)</span><span lang="es">Crecimiento del pool (5 a)</span></div></div>
-          <div class="metric"><div class="num alt-1">30+</div><div class="label"><span lang="en">Candidates evaluated</span><span lang="es">Candidatos evaluados</span></div></div>
-          <div class="metric"><div class="num alt-2">2 wks</div><div class="label"><span lang="en">Onboarding to delivery</span><span lang="es">Onboarding a delivery</span></div></div>
-          <div class="metric"><div class="num alt-3">4</div><div class="label"><span lang="en">Core retained 5 yrs</span><span lang="es">Núcleo retenido 5 a</span></div></div>
-        </div>
-
-        <div class="case-block">
-          <div class="block-label"><span lang="en">Context</span><span lang="es">Contexto</span></div>
-          <div class="block-content">
-            <p><span lang="en">Quality of an adult learning program is bounded by the quality of its facilitators. Profes en Red was scaling internationally, and the existing 4-person internal team could not sustain delivery as cohort sizes grew and programs branched. The challenge was to build a hybrid pool — mixing internal and external facilitators — without sacrificing pedagogical consistency, without losing the Caserta framework's depth, and with rotation managed gracefully.</span>
-            <span lang="es">La calidad de un programa de aprendizaje adulto está acotada por la calidad de sus formadores. Profes en Red escalaba internacionalmente y el equipo interno de 4 personas no podía sostener el delivery a medida que crecían las cohortes y se ramificaban los programas. El reto fue construir un pool híbrido — mezclando formadores internos y externos — sin sacrificar consistencia pedagógica, sin perder la profundidad del marco Caserta, y gestionando la rotación con gracia.</span></p>
-          </div>
-        </div>
-
-        <div class="case-block">
-          <div class="block-label"><span lang="en">The system I designed</span><span lang="es">El sistema que diseñé</span></div>
-          <ul class="case-list">
-            <li><strong><span lang="en">Facilitator profile and competency framework.</span><span lang="es">Perfil del formador y marco de competencias.</span></strong> <span lang="en">Built from scratch: a profile linking pedagogical, communicational, and technological competencies to concrete functions facilitators had to perform within Caserta's institutional framework.</span><span lang="es">Construido desde cero: un perfil ligando competencias pedagógicas, comunicacionales y tecnológicas a funciones concretas que los formadores debían ejecutar dentro del marco institucional Caserta.</span></li>
-            <li><strong><span lang="en">Multi-source evaluation.</span><span lang="es">Evaluación multi-fuente.</span></strong> <span lang="en">Internal rubric assessing facilitator performance against the competency framework. Cross-validated with student evaluations from the forms I designed, administered, analyzed, and reported to the board.</span><span lang="es">Rúbrica interna evaluando el desempeño contra el marco de competencias. Cruzada con evaluaciones de estudiantes provenientes de los formularios que yo diseñaba, administraba, analizaba y reportaba al directorio.</span></li>
-            <li><strong><span lang="en">Structured coaching cadence.</span><span lang="es">Cadencia estructurada de coaching.</span></strong> <span lang="en">Minimum two one-on-one coaching sessions per semester per facilitator, scaling to weekly during onboarding or remediation. Sessions personalized using <em>communicator-type profiling (Enneagram-based)</em> to surface and develop each facilitator's natural delivery strengths.</span><span lang="es">Mínimo dos sesiones de coaching uno a uno por semestre por formador, escalando a semanales durante onboarding o nivelación. Sesiones personalizadas usando <em>profiling de tipo comunicador (basado en Eneagrama)</em> para identificar y desarrollar las fortalezas naturales de delivery de cada formador.</span></li>
-            <li><strong><span lang="en">Weekly coordination + workshop block.</span><span lang="es">Bloque semanal de coordinación + workshop.</span></strong> <span lang="en">Long weekly meeting structured to include a dedicated workshop space: internal capacitation on the institutional method, recurring reviews of andragogy principles applied to each facilitator's role, and case clinics on real classroom situations.</span><span lang="es">Reunión semanal larga estructurada para incluir un espacio dedicado de workshop: capacitación interna sobre el método institucional, revisiones recurrentes de principios de andragogía aplicados al rol específico, y case clinics sobre situaciones reales de aula.</span></li>
-            <li><strong><span lang="en">Two-week onboarding standard.</span><span lang="es">Estándar de onboarding de dos semanas.</span></strong> <span lang="en">From contract signing to first live session: two weeks. Framework immersion, shadowing, rubric self-assessment, first supervised delivery.</span><span lang="es">Desde la firma de contrato hasta la primera sesión en vivo: dos semanas. Inmersión al marco, shadowing, autoevaluación con rúbrica, primer delivery supervisado.</span></li>
-            <li><strong><span lang="en">Always-on recruitment channel.</span><span lang="es">Canal de reclutamiento siempre abierto.</span></strong> <span lang="en">Over 30 candidates interviewed during my tenure for various program needs, allowing rapid scale-up when new program launches required it.</span><span lang="es">Más de 30 candidatos entrevistados durante mi gestión para distintas necesidades de programa, permitiendo escalar rápido cuando un lanzamiento lo requería.</span></li>
-          </ul>
-
-          <div class="artifact-grid">
-            <div class="artifact">
-              <img src="Image10.png" alt="Matrix">
-              <div class="artifact-desc">Competency matrix — pedagogical / communicational / technological dimensions × functional facilitator roles.</div>
-            </div>
-            <div class="artifact">
-              <img src="Image11.png" alt="Path to mastery">
-              <div class="artifact-desc">Path to Mastery timeline — onboarding (2 wks) → weekly coaching → workshop → quarterly evaluation → progression.</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="case-block">
-          <div class="block-label"><span lang="en">A talent story</span><span lang="es">Una historia de talento</span></div>
-          <div class="block-content">
-            <p><span lang="en">One external facilitator joined the pool with strong pedagogical skills but, during the evaluation rounds, also showed an unusual combination of organizational rigor and analytical clarity. Rather than slot them into a teaching-only role, we redirected the path: they were promoted to <strong>Project Manager</strong> for the program, running daily template review and material coordination during implementation. <strong>The system was designed to detect this; the facilitator pool worked as a talent funnel for adjacent roles, not just as a teaching bench.</strong></span>
-            <span lang="es">Un formador externo se incorporó al pool con fuertes habilidades pedagógicas pero, durante las rondas de evaluación, mostró además una combinación inusual de rigor organizacional y claridad analítica. En lugar de encajarlo en un rol solo de docencia, redirigimos el camino: fue promovido a <strong>Project Manager</strong> del programa, liderando la revisión diaria de plantillas y la coordinación de material durante la implementación. <strong>El sistema fue diseñado para detectar esto; el pool funcionó como funnel de talento para roles adyacentes, no solo como banca de docencia.</strong></span></p>
-          </div>
-        </div>
-
-        <div class="case-block">
-          <div class="block-label"><span lang="en">Outcome</span><span lang="es">Resultado</span></div>
-          <div class="block-content">
-            <p><span lang="en">The pool grew from 4 internal facilitators in year one to 12 hybrid facilitators by year five, several of whom worked across multiple Caserta programs. Four facilitators stayed for the entire five-year period, forming the pedagogical core. Rotation was real (~8 transitions over five years) but never destabilized delivery thanks to the always-on recruitment channel and the two-week onboarding standard. <strong>The system sustained 10 consecutive iterations of Profes en Red and enabled parallel program launches that would have been impossible with the original 4-person team.</strong></span>
-            <span lang="es">El pool creció de 4 formadores internos en el año uno a 12 formadores híbridos en el año cinco, varios de ellos trabajando en múltiples programas Caserta. Cuatro formadores permanecieron durante todo el período, formando el núcleo pedagógico. La rotación fue real (~8 transiciones en cinco años) pero nunca desestabilizó el delivery gracias al canal de reclutamiento siempre abierto y al estándar de onboarding de dos semanas. <strong>El sistema sostuvo 10 iteraciones consecutivas de Profes en Red y permitió lanzamientos paralelos que con el equipo original de 4 hubieran sido imposibles.</strong></span></p>
-          </div>
-        </div>
-
-        <div class="case-block">
-          <div class="block-label"><span lang="en">What I learned</span><span lang="es">Qué aprendí</span></div>
-          <div class="block-content">
-            <p><span lang="en"><strong>A facilitator pool is a system, not a list.</strong> Quality at scale comes from the connective tissue — rubric, coaching, weekly ritual — not from individual hires. <strong>Personalize the development, not the standards.</strong> The Enneagram-based communicator profiling let me adapt the coaching for each person while keeping the institutional bar constant. <strong>Recruitment never stops.</strong> A 30-candidate-deep pipeline is not paranoia; it's what lets you say yes to new programs without lowering the quality of existing ones.</span>
-            <span lang="es"><strong>Un pool de formadores es un sistema, no una lista.</strong> La calidad a escala viene del tejido conectivo — rúbrica, coaching, ritual semanal — no de las contrataciones individuales. <strong>Personaliza el desarrollo, no los estándares.</strong> El profiling de comunicador basado en Eneagrama me permitió adaptar el coaching a cada persona manteniendo la vara institucional constante. <strong>El reclutamiento nunca para.</strong> Un pipeline de 30 candidatos no es paranoia; es lo que te permite decir sí a nuevos programas sin bajar la calidad de los existentes.</span></p>
-          </div>
-        </div>
-      </div>
-    </article>
-
+<section class="wrap library" id="library" aria-label="Library of work">
+  <div class="libhead">
+    <div><div class="lbl">The library</div><h2>Nine volumes. Take one off the shelf.</h2></div>
+    <p>Each volume is a role, a project or a body of research. Use the arrows, click a spine, or use your keyboard. Open a cover to read the case and try the live demos.</p>
   </div>
-</section>
-
-<!-- ============================================
-     RESEARCH & PUBLICATIONS
-     ============================================ -->
-<section id="research">
-  <div class="section-inner">
-    <div class="section-head">
-      <div><div class="section-num">— 02 / Research & Publications</div></div>
-      <h2 class="section-title">
-        <span lang="en">Where the <em>thinking</em> lives.</span>
-        <span lang="es">Donde vive el <em>pensamiento</em>.</span>
-      </h2>
-    </div>
-
-    <div class="research-grid">
-      <div class="research-card">
-        <div class="research-type">PhD · In Progress</div>
-        <h3 class="research-title">
-          <span lang="en">A Standardized Instrument for Teacher AI Self-Efficacy in Hispanic America</span>
-          <span lang="es">Instrumento Estandarizado de Autoeficacia Docente en IA para Hispanoamérica</span>
-        </h3>
-        <p class="research-desc">
-          <span lang="en">Doctoral research at Universidad de Sevilla building a validated measurement instrument anchored in DigCompEdu, calibrated for the Hispanic American teacher population. Goal: enable cross-country comparison of teacher readiness and inform AI-in-education policy.</span>
-          <span lang="es">Investigación doctoral en la Universidad de Sevilla construyendo un instrumento de medición validado, anclado en DigCompEdu y calibrado para la población docente hispanoamericana. Objetivo: habilitar comparación cross-country de readiness docente e informar política pública de IA en educación.</span>
-        </p>
-        <a href="#" class="research-link"><span lang="en">In development</span><span lang="es">En desarrollo</span></a>
-      </div>
-
-      <div class="research-card">
-        <div class="research-type"><span lang="en">Book · 2021</span><span lang="es">Libro · 2021</span></div>
-        <h3 class="research-title">Education for the 21st Century</h3>
-        <p class="research-desc">
-          <span lang="en">A book on the future of education through the lens of socio-emotional learning, sustainability, and digital pedagogy. Foundation for the curricular architecture of Profes en Red.</span>
-          <span lang="es">Un libro sobre el futuro de la educación a través de la lente del aprendizaje socioemocional, la sostenibilidad y la pedagogía digital. Base de la arquitectura curricular de Profes en Red.</span>
-        </p>
-        <a href="https://drive.google.com/file/d/1nslipccixl6wIWKWbaiZpNCUiFtaaZGx/view?usp=sharing" class="research-link"><span lang="en">Read</span><span lang="es">Leer</span></a>
-      </div>
-
-      <div class="research-card">
-        <div class="research-type">UN COP29 · 2024</div>
-        <h3 class="research-title">
-          <span lang="en">Ayni-IA at the Climate Conference</span>
-          <span lang="es">Ayni-IA en la Conferencia Climática</span>
-        </h3>
-        <p class="research-desc">
-          <span lang="en">Invited presentation framing Ayni-IA as a case study of AI serving adult education in the Global South. Co-creator and pedagogical architect.</span>
-          <span lang="es">Presentación invitada planteando Ayni-IA como caso de estudio de IA al servicio de la educación adulta en el Sur Global. Co-creador y arquitecto pedagógico.</span>
-        </p>
-        <a href="https://www.youtube.com/watch?v=A-bOKz4ybTg&t=12902s" target="_blank" rel="noopener" class="research-link"><span lang="en">Watch</span><span lang="es">Ver</span></a>
-      </div>
-
-      <div class="research-card">
-        <div class="research-type">UNESCO · COEDUXII</div>
-        <h3 class="research-title">
-          <span lang="en">Socio-Emotional Learning Panel</span>
-          <span lang="es">Panel de Aprendizaje Socioemocional</span>
-        </h3>
-        <p class="research-desc">
-          <span lang="en">Co-designed and led the UNESCO-backed COEDUXII conference (3 editions), including Observatory Roundtables convening regional education leaders. Presented on teacher self-efficacy and the new pedagogical paradigm.</span>
-          <span lang="es">Co-diseñé y lideré la conferencia COEDUXII respaldada por UNESCO (3 ediciones), incluyendo las Mesas del Observatorio convocando líderes educativos regionales. Presenté sobre autoeficacia docente y el nuevo paradigma pedagógico.</span>
-        </p>
-        <a href="https://www.youtube.com/watch?v=A-bOKz4ybTg&t=12902s" class="research-link"><span lang="en">Watch</span><span lang="es">Ver</span></a>
-      </div>
-
-      <div class="research-card">
-        <div class="research-type"><span lang="en">Research</span><span lang="es">Investigación</span></div>
-        <h3 class="research-title">
-          <span lang="en">Self-Determination Theory in Gamified Environments</span>
-          <span lang="es">Teoría de Autodeterminación en Entornos Gamificados</span>
-        </h3>
-        <p class="research-desc">
-          <span lang="en">Applied SDT survey to 500+ Chilean gamers to understand the psychological underpinnings of engagement in digital environments. Methodological foundation for later gamification work in adult learning.</span>
-          <span lang="es">Aplicación de encuesta basada en SDT a 500+ gamers chilenos para entender las bases psicológicas del engagement en entornos digitales. Fundamento metodológico para trabajo posterior en gamificación de aprendizaje adulto.</span>
-        </p>
-        <a href="https://drive.google.com/file/d/1lsfUR3jhcaC7_35PSOQ8-MADMX87xEn9/view?usp=sharing" class="research-link"><span lang="en">View paper</span><span lang="es">Ver paper</span></a>
-      </div>
-
-      <div class="research-card">
-        <div class="research-type">Media · BioBio TV</div>
-        <h3 class="research-title">
-          <span lang="en">The Benefits of Boredom in Children</span>
-          <span lang="es">Los beneficios del aburrimiento en niños</span>
-        </h3>
-        <p class="research-desc">
-          <span lang="en">Television interview translating psychological research on attention, creativity, and child development for general audiences.</span>
-          <span lang="es">Entrevista televisiva traduciendo investigación psicológica sobre atención, creatividad y desarrollo infantil para audiencias generales.</span>
-        </p>
-        <a href="[INTERVIEW_LINK]" class="research-link"><span lang="en">Watch</span><span lang="es">Ver</span></a>
-      </div>
-
-      <div class="research-card">
-        <div class="research-type"><span lang="en">Freelance · Hotmart</span><span lang="es">Freelance · Hotmart</span></div>
-        <h3 class="research-title">
-          <span lang="en">Evidence-Based Pediatric Food Allergy Course</span>
-          <span lang="es">Curso de Alergia Alimentaria Pediátrica</span>
-        </h3>
-        <p class="research-desc">
-          <span lang="en">Instructional design partnership with a pediatrician SME. Translated clinical evidence into a structured, actionable course for healthcare professionals on Hotmart. Demonstrates ID applied beyond institutional contexts — working directly with a technical SME in healthcare.</span>
-          <span lang="es">Diseño instruccional en colaboración con una pediatra como SME. Traducción de evidencia clínica en un curso estructurado y accionable para profesionales de la salud en Hotmart. Demuestra ID aplicado más allá de contextos institucionales — trabajo directo con SME técnica en salud.</span>
-        </p>
-        <a href="https://hotmart.com/es/marketplace/productos/curso-practico-de-alergia-alimentaria-en-pediatria-basado-en-evidencia/L103541919V" target="_blank" rel="noopener" class="research-link"><span lang="en">View on Hotmart</span><span lang="es">Ver en Hotmart</span></a>
-      </div>
+  <div class="stage" id="stage"><div class="shelfline"></div><div class="row" id="row"></div></div>
+  <div class="shelfnav">
+    <div class="cap" id="cap" aria-live="polite"></div>
+    <div class="arrows">
+      <button class="arr" id="prev" aria-label="Previous volume">←</button>
+      <button class="arr" id="next" aria-label="Next volume">→</button>
+      <button class="btn openbtn" id="openBtn">Open</button>
     </div>
   </div>
+  <div class="list" id="list"><div class="lbl">Index · plain list</div><ol id="listOl"></ol></div>
 </section>
 
-<!-- ============================================
-     ABOUT
-     ============================================ -->
-<section id="about">
-  <div class="section-inner">
-    <div class="section-head">
-      <div><div class="section-num">— 03 / About</div></div>
-      <h2 class="section-title">
-        <span lang="en">Psychologist by training. <em>Learning systems</em> architect by practice.</span>
-        <span lang="es">Psicólogo de formación. Arquitecto de <em>sistemas de aprendizaje</em> por práctica.</span>
-      </h2>
-    </div>
-
-    <div class="about-wrap">
-      <div class="about-prose">
-        <p><span lang="en">I've spent ten years at the intersection of psychology, adult learning, and educational technology. My work has taken me from <em>research labs</em> to scaling programs across eleven Latin American countries, from co-creating AI assistants for teachers to formalizing pedagogical methods for fast-paced EdTech.</span>
-        <span lang="es">He pasado diez años en la intersección de la psicología, el aprendizaje adulto y la tecnología educativa. Mi trabajo me ha llevado desde los <em>laboratorios de investigación</em> hasta escalar programas en once países latinoamericanos, desde co-crear asistentes de IA para docentes hasta formalizar métodos pedagógicos en EdTechs fast-paced.</span></p>
-
-        <p><span lang="en">What unifies these projects is a single conviction: <em>adults learn when systems are designed with the same rigor as the content they carry.</em> Not the content alone. Not the platform alone. The system.</span>
-        <span lang="es">Lo que unifica estos proyectos es una sola convicción: <em>los adultos aprenden cuando los sistemas se diseñan con el mismo rigor que el contenido que transportan.</em> No solo el contenido. No solo la plataforma. El sistema.</span></p>
-
-        <p><span lang="en">I'm currently Head of Learning at Learning Heroes and a PhD candidate at Universidad de Sevilla researching teacher AI self-efficacy. <strong>Open to senior roles where AI and learning design meet.</strong></span>
-        <span lang="es">Actualmente soy Head of Learning en Learning Heroes y candidato doctoral en la Universidad de Sevilla investigando autoeficacia docente en IA. <strong>Abierto a roles senior donde se cruzan IA y diseño instruccional.</strong></span></p>
-      </div>
-
-      <div class="about-side">
-        <div class="about-card">
-          <h4><span lang="en">Education</span><span lang="es">Formación</span></h4>
-          <ul>
-            <li class="headline">PhD(c) EdTech, U. de Sevilla <span class="year">2024–</span></li>
-            <li>MSc Social Research Methods, UDP <span class="year">2022</span></li>
-            <li>Clinical Psychology Cert., U. de Chile <span class="year">2015</span></li>
-            <li>Coaching Cert., PUC Chile <span class="year">2014</span></li>
-            <li>BSc Psychology, UDP <span class="year">2013</span></li>
-          </ul>
-        </div>
-
-        <div class="about-card">
-          <h4><span lang="en">Selected experience</span><span lang="es">Experiencia seleccionada</span></h4>
-          <ul>
-            <li class="headline">Head of Learning · Learning Heroes <span class="year">2025–</span></li>
-            <li>AI Data Trainer · Invisible Tech (US, remote) <span class="year">2024–</span></li>
-            <li>Director · Filantropia Cortés Solari <span class="year">2020–2025</span></li>
-            <li>Senior Researcher · F. Caserta <span class="year">2018–2020</span></li>
-          </ul>
-        </div>
-
-        <div class="about-card">
-          <h4><span lang="en">Languages & stack</span><span lang="es">Idiomas y stack</span></h4>
-          <ul>
-            <li>Spanish (native) · English C1 (IELTS)</li>
-            <li>ADDIE · SAM · Adult Learning Theory</li>
-            <li>LLM training · RAG · prompt engineering</li>
-            <li>SPSS · R · mixed methods · longitudinal</li>
-            <li>Articulate · Rise · Captivate · Vyond · Heygen</li>
-          </ul>
-        </div>
-      </div>
-    </div>
+<section class="wrap contact" id="contact">
+  <div class="lbl">Contact</div>
+  <h2>Great technology needs good pedagogy. Let&rsquo;s talk.</h2>
+  <div class="grid">
+    <div><div class="lbl">Email</div><a href="mailto:nicolas.fh.psy@gmail.com">nicolas.fh.psy@gmail.com</a></div>
+    <div><div class="lbl">LinkedIn</div><a href="https://www.linkedin.com/in/nicolas-fernandez-a6596171" target="_blank" rel="noopener">nicolas-fernandez</a></div>
+    <div><div class="lbl">Location</div><span style="font-family:var(--serif);font-size:18px">Spain · open to relocation</span></div>
+    <div><div class="lbl">Languages</div><span style="font-family:var(--serif);font-size:18px">Spanish · English (C1)</span></div>
   </div>
 </section>
+<footer><span>© 2026 Nicolas Fernández</span><span>Demos use fictional organisations and data · <button data-open="colophon">How this library was built</button></span></footer>
 
-<!-- ============================================
-     CONTACT
-     ============================================ -->
-<section id="contact" class="contact">
-  <div class="contact-inner">
-    <div class="section-num">— 04 / Contact</div>
-
-    <h2 class="contact-title">
-      <span lang="en">Great tech needs <em>Pedagogy.</em> </span>
-      <span lang="es">Gran tecnología necesita <em>Pedagogía.</em> </span>
-    </h2>
-
-    <div class="contact-links">
-      <div class="contact-link-item">
-        <div class="label">Email</div>
-        <a href="mailto:nicolas.fh.psy@gmail.com">nicolas.fh.psy@gmail.com</a>
-      </div>
-      <div class="contact-link-item">
-        <div class="label">LinkedIn</div>
-        <a href="https://www.linkedin.com/in/nicolas-fernandez-a6596171">www.linkedin.com/in/nicolas-fernandez-a6596171</a>
-      </div>
-      <div class="contact-link-item">
-        <div class="label"><span lang="en">Location</span><span lang="es">Ubicación</span></div>
-        <a>VALENCIA, Spain</a>
-      </div>
-      <div class="contact-link-item">
-        <div class="label">GitHub</div>
-        <a href="https://psynicolas.github.io">psynicolas.github.io/</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================
-     FOOTER
-     ============================================ -->
-<footer class="footer">
-  <div>© 2026 NICOLAS FERNANDEZ · <span lang="en">All rights reserved</span><span lang="es">Todos los derechos reservados</span></div>
-  <div><span lang="en">Designed and built with care</span><span lang="es">Diseñado y construido con cuidado</span></div>
-</footer>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="bar"><button id="closeBtn">← Back to the library</button><span class="lbl" id="sheetVol"></span><span class="arrows"><button id="sPrev" aria-label="Previous volume">←</button><button id="sNext" aria-label="Next volume">→</button></span></div>
+  <article class="read" id="read"></article>
+</div>
 
 <script>
-function toggleLang() {
-  const html = document.documentElement;
-  const current = html.getAttribute('data-lang');
-  const next = current === 'en' ? 'es' : 'en';
-  html.setAttribute('data-lang', next);
-  html.setAttribute('lang', next);
-  document.querySelector('.lang-en').style.display = next === 'en' ? 'inline' : 'none';
-  document.querySelector('.lang-es').style.display = next === 'es' ? 'inline' : 'none';
-  localStorage.setItem('lang', next);
-}
+const V = [
+{id:"career", n:"I", kind:"Career", t:"Roles", years:"2012 – now", c:"var(--c-career)", img:"", typ:"Five roles, one thread: learning that works at scale.",
+ body:`<p class="dek">Five roles, one thread: designing learning that works at scale, and lately, making AI part of how it is designed.</p>
+ <div class="role"><span class="y">Aug 2026 – present · Remote, Europe</span><h5>AI Learning Architect · Qlik</h5><p>Architecting AI-augmented learning systems for Qlik&rsquo;s global learning platform, between learning strategy and technical implementation: adaptive pathways, content metadata that people and AI systems can use, and tooling compared by capability rather than vendor. See volume II for an evaluation project.</p></div>
+ <div class="role"><span class="y">Mar 2026 – Aug 2026 · Spain</span><h5>Head of Learning · Learning Heroes (EdTech)</h5><p>Led the pedagogical architecture of the platform&rsquo;s RAG-based AI companion, adaptive learning paths, a validated teaching-quality measurement model and the full trainer lifecycle. Authored the method whitepaper and operational playbook, and encoded parts of the method as chained AI skills (volume VI).</p></div>
+ <div class="role"><span class="y">2024 – 2025 · Remote, USA</span><h5>Advanced AI Data Trainer · Invisible Technologies</h5><p>Trained and evaluated LLMs for leading AI labs, aligning model outputs with human-centred design and adult learning standards.</p></div>
+ <div class="role"><span class="y">2018 – 2025 · Chile</span><h5>Director of Research, Product &amp; Learning Design · Filantropía Cortés Solari</h5><p>Co-created Ayni-IA (volume III), scaled Profes en Red to 10+ Latin American countries (volume VII), represented the foundation network before Chile&rsquo;s Ministry of Education, UNESCO and universities, and led the UNESCO-backed COEDUXII conference.</p></div>
+ <div class="role"><span class="y">2012 – 2016 · Chile</span><h5>Training &amp; Evaluation Consultant · Cahuala Consultores and Municipality of La Reina</h5><p>Client-facing consulting: needs assessments, train-the-trainer programs, learning materials and impact evaluations for companies and public-sector initiatives. Clients included Metro de Santiago.</p></div>
+ <h4>Education</h4><ul><li>PhD candidate in EdTech, AI in adult learning · Universidad de Sevilla</li><li>MSc in Social Research Methods · Universidad Diego Portales</li><li>BSc in Psychology · Universidad Diego Portales · certificates in clinical psychology and coaching</li></ul>`},
+{id:"tagging", n:"II", kind:"Evaluation · Qlik", t:"Measuring what AI tagging should do", sp:"Measuring AI tagging", years:"2026", c:"var(--c-eval)", img:"assets/covers/workbench.jpg",
+ body:`<p class="dek">A course catalogue needed tags so a platform could recommend courses. I treated AI-assisted tagging as an applied research problem: first decide what &ldquo;good enough&rdquo; means, then measure it.</p>
+ <div class="meta"><span>Role: led the pilot and the evaluation design</span><span>Tools: Claude, a custom web workbench, JSON pipelines</span></div>
+ <h4>Method</h4><ul><li>A reference set from three independent experts, and a consensus stricter than any single expert.</li><li>Expert-to-expert agreement measured first, as the realistic ceiling.</li><li>Success criteria fixed before each test; bootstrap confidence intervals; one variable changed at a time across eight configurations.</li><li>A workbench that records the configuration of every run, so every result is reproducible.</li></ul>
+ <h4>What we found</h4><p>The final setup met the accuracy target in every run, and the tool agreed with each expert more than the experts agreed with each other. The bigger finding was about the taxonomy, not the model: dimensions with decision rules reached high agreement, while dimensions defined only by descriptions stayed low, for people and for the tool alike.</p>
+ <div class="lesson">Low agreement is a signal about definitions. I proposed a standard for operational definitions, and the team agreed to redefine the weakest dimensions before scaling.</div>
+ <h4>Try it</h4><p>A demo of the approach with fictional data. Model responses are pre-recorded; every metric is computed live in your browser.</p>
+ <div class="links"><a class="btn" href="work/tagging-workbench/">Open the workbench</a></div>
+ <figure><img src="assets/covers/workbench.jpg" alt="Taxonomy Tagging Workbench demo"><figcaption>Taxonomy Tagging Workbench · fictional catalogue. Internal figures available on request.</figcaption></figure>`},
+{id:"ayni", n:"III", kind:"Prototype · RAG", t:"Ayni-IA", years:"2023 – 2024", c:"var(--c-proto)", img:"assets/covers/ayni.jpg",
+ body:`<p class="dek">A generative AI assistant for Latin American teachers, grounded in curated regional sources. Presented at the UN COP29 Climate Conference.</p>
+ <div class="meta"><span>Role: co-creator and pedagogical architect</span><span>Users: teachers in Profes en Red</span><span>Live at ayni-ia.com</span></div>
+ <h4>The problem</h4><p>Generic content cannot match the diversity of Latin American classrooms. A rural school in Bolivia and an urban school in Mexico need different lesson plans on the same topic. Could AI personalise at scale without losing the institutional framework?</p>
+ <h4>What I did</h4><ul><li>Designed the pedagogical architecture and defined what the assistant should and should not do.</li><li>Worked with the technical team on the RAG pipeline: what to ground it in, and why.</li><li>Defined success measures and led user research with 200 teachers.</li></ul>
+ <h4>Outcome</h4><p>About a 20% rise in teachers&rsquo; disposition towards AI and a 25% rise in confidence adopting new technology. Presented at COP29 as a case of AI serving education in the Global South without displacing teachers.</p>
+ <div class="lesson">RAG is a pedagogical decision, not a technical one. What you ground the assistant in is what makes teachers trust it.</div>
+ <div class="links"><a class="btn" href="https://ayni-ia.com/" target="_blank" rel="noopener">Visit ayni-ia.com ↗</a><a class="btn ghost" href="https://www.youtube.com/watch?v=A-bOKz4ybTg&t=12902s" target="_blank" rel="noopener">Watch the COP29 presentation ↗</a></div>`},
+{id:"game", n:"IV", kind:"Prototype · game", t:"The Trainer&rsquo;s Journey", sp:"Onboarding Game", years:"2026", c:"var(--c-proto)", img:"assets/covers/game.jpg",
+ body:`<p class="dek">An onboarding game for new trainers: five stages and a final boss that test the method, the role, the tools and stage presence.</p>
+ <div class="meta"><span>Role: design and build</span><span>Shown as a fictional academy, in English</span></div>
+ <h4>Why a game</h4><p>New trainers had a handbook they skimmed. The game turns it into practice: matching values to situations, branching classroom scenarios with consequences, sorting what belongs in a closing deliverable, spotting mistakes on a live set, and a timed final quiz with a pass mark.</p>
+ <h4>Learning design inside</h4><ul><li>Retrieval practice instead of re-reading.</li><li>Feedback that explains why, and points back to the exact handbook section.</li><li>Scenarios where wrong choices play out before the learner can retry.</li></ul>
+ <div class="links"><a class="btn" href="work/onboarding-game/">Play the game</a></div>
+ <figure><img src="assets/covers/game.jpg" alt="Game map"><figcaption>The world map · sound on for the full effect.</figcaption></figure>`},
+{id:"ljm", n:"V", kind:"Learning design", t:"Learning Journey Map", years:"2026", c:"var(--c-design)", img:"assets/covers/ljm.jpg",
+ body:`<p class="dek">A program blueprint that maps the learner&rsquo;s emotional energy across eight months, so commitment is designed, not hoped for.</p>
+ <h4>How it works</h4><p>The curve shows emotional energy module by module. Stages mark where commitment is won or lost, each with its risk and the intervention that answers it. Lookout points mark designed WOW moments, and the same logic repeats at the scale of a single session.</p>
+ <h4>Why it matters</h4><p>The steepest drop in any long program is predictable: the valley of frustration around the first hard build. Mapping it lets you place mentoring, extra Q&amp;A and a guaranteed first win exactly where learners would otherwise quietly leave.</p>
+ <div class="links"><a class="btn" href="work/learning-journey-map/">Open the map</a></div>
+ <figure><img src="assets/covers/ljm.jpg" alt="Learning Journey Map"><figcaption>Fictional program · data-driven SVG, editable in one array.</figcaption></figure>`},
+{id:"system", n:"VI", kind:"Learning design · AI skills", t:"The method as a system", years:"2026", c:"var(--c-design)", img:"assets/covers/pipeline.jpg",
+ body:`<p class="dek">A teaching method only scales when it lives in documents, tools and AI skills that agree with each other. Two pieces show how I built that.</p>
+ <h4>The knowledge tree</h4><p>An interactive map of the method&rsquo;s documents, from the core whitepaper down to playbooks, guides, scorecards and the onboarding game. Each document hangs from the one it derives from, so anyone can see why a rule exists.</p>
+ <div class="links"><a class="btn ghost" href="work/knowledge-tree/">Explore the knowledge tree</a></div>
+ <h4>The program design pipeline</h4><p>A chain of AI skills that turns a partner questionnaire into a program architecture, a class grid, owner assignments and every document each owner needs: syllabus, module guides, class briefs and poll sets. Each skill has a contract and quality gates, and the pipeline stops when a gate fails.</p>
+ <ul><li>The class brief skill keeps briefs to one page, in plain language, with a three-act structure and never more than fifteen minutes without an activation.</li><li>The poll skill writes one retrieval poll per content block, with feedback ready for right and wrong answers.</li></ul>
+ <div class="links"><a class="btn" href="work/course-pipeline/">Run the pipeline demo</a></div>
+ <figure><img src="assets/covers/pipeline.jpg" alt="Program design pipeline demo"><figcaption>Fictional partner: a school network training 300 secondary teachers. Gates run live in your browser.</figcaption></figure>`},
+{id:"profes", n:"VII", kind:"Program at scale", t:"Profes en Red", years:"2020 – 2025", c:"var(--c-program)", img:"assets/covers/profes.jpg",
+ body:`<p class="dek">An online teacher development program, rebuilt from a 50-teacher pilot into a network across 10+ Latin American countries, sustained through ten iterations.</p>
+ <div class="meta"><span>Role: Director of Research and Learning</span><span>ADDIE · mixed methods · pre/post</span></div>
+ <h4>The challenge</h4><p>The pilot had no visible link between the institution&rsquo;s framework and the modules, unstructured mentoring, no evaluation instruments and text-only content. And it could only use free tools.</p>
+ <h4>What I did</h4><ul><li>A full redesign: eight thematic modules in a spiral architecture, with storytelling as the thread.</li><li>Synchronous mentoring plus self-paced work, with weekly supervision.</li><li>Purpose-built mixed-method evaluation: paired pre/post tests and thematic analysis.</li><li>Path to Mastery, a competency-based facilitator system that grew the team from 4 to 12 with a two-week onboarding standard.</li></ul>
+ <h4>Outcome</h4><p>Statistically significant pre/post gains across every measured competency, about a 20% average rise in self-efficacy, 97% satisfaction, and a quarter of new participants arriving through alumni referrals.</p>
+ <figure><img src="assets/covers/journey-modules.jpg" alt="Module journey map"><figcaption>Learning journey across eight modules.</figcaption></figure>
+ <figure><img src="assets/covers/facilitators.jpg" alt="Facilitator development journey"><figcaption>Path to Mastery: the facilitator development journey.</figcaption></figure>
+ <div class="lesson">Design within constraints sparks innovation. Free tools forced modular thinking that became a teaching advantage.</div>`},
+{id:"research", n:"VIII", kind:"Research", t:"Research and writing", years:"2013 – now", c:"var(--c-research)", img:"", typ:"Measurement before claims.",
+ body:`<p class="dek">Measurement before claims: the research thread behind the rest of the library.</p>
+ <h4>PhD in progress · Universidad de Sevilla</h4><p>A standardised instrument on teacher AI self-efficacy for Hispanic America, anchored in DigCompEdu, to allow cross-country comparison of teacher readiness and inform AI-in-education policy. Not yet published.</p>
+ <h4>Book · 2021</h4><p><i>Education for the 21st Century: A Guide for Decision-Makers.</i> Socio-emotional learning, sustainability and digital pedagogy; the foundation for the curriculum of Profes en Red.</p>
+ <div class="links"><a class="btn ghost" href="https://drive.google.com/file/d/1nslipccixl6wIWKWbaiZpNCUiFtaaZGx/view?usp=sharing" target="_blank" rel="noopener">Read the book ↗</a></div>
+ <h4>Auditing the student voice</h4><p>A methodological audit of a post-session survey at a fast-growing EdTech: four validity threats (order bias, double negation, mixed scales, entangled constructs) and a redesign built on three converging signals. The instrument was being used for decisions about trainers and programs; after the redesign, cross-program comparisons became defensible.</p>
+ <div class="lesson">Data governance is a learning-design problem disguised as an operations problem.</div>
+ <h4>Earlier work</h4><p>A self-determination theory survey of 500+ gamers on engagement in digital environments; talks at universities and international conferences on education, AI and EdTech; the UNESCO-backed COEDUXII conference across three editions.</p>
+ <div class="links"><a class="btn ghost" href="https://drive.google.com/file/d/1lsfUR3jhcaC7_35PSOQ8-MADMX87xEn9/view?usp=sharing" target="_blank" rel="noopener">Read the SDT paper ↗</a></div>`},
+{id:"colophon", n:"IX", kind:"Colophon", t:"How this library was built", years:"2026", c:"var(--accent)", img:"", typ:"Built with Claude. Decided by me.",
+ body:`<p class="dek">This site was built in conversation with Claude. The decisions were mine; the drafting, coding and checking were shared.</p>
+ <h4>What I decided</h4><ul><li>The thesis, the structure of the library and which work earns a volume.</li><li>The rules for sanitising: former employers&rsquo; material is rebuilt with a fictional academy and fictional data, translated to English, with every internal link removed.</li><li>What each demo has to prove, and what to leave out.</li></ul>
+ <h4>What the AI did</h4><ul><li>Drafted the code for the shelf, the reading pages and the pipeline demo.</li><li>Translated and rebuilt the original pieces from Spanish.</li><li>Rendered every page in a headless browser to check layout and errors, and scanned all files for leftover names, links or Spanish text.</li></ul>
+ <h4>Choices</h4><p>No framework and no build step: plain HTML, CSS and JavaScript, hosted on GitHub Pages. Typography is Newsreader, Inter and IBM Plex Mono. One accent colour; each volume&rsquo;s colour marks its kind of work.</p>
+ <div class="lesson">Using AI well looks like judgement: knowing what to ask for, what to check, and what to throw away.</div>`}
+];
 
-const savedLang = localStorage.getItem('lang');
-if (savedLang) {
-  document.documentElement.setAttribute('data-lang', savedLang);
-  document.documentElement.setAttribute('lang', savedLang);
-  document.querySelector('.lang-en').style.display = savedLang === 'en' ? 'inline' : 'none';
-  document.querySelector('.lang-es').style.display = savedLang === 'es' ? 'inline' : 'none';
-}
+const row = document.getElementById("row"), cap = document.getElementById("cap");
+let active = 1;
+row.innerHTML = V.map((v,i)=>`
+  <button class="book" style="--c:${v.c}" data-i="${i}" aria-label="Volume ${v.n}: ${v.t.replace(/&rsquo;/g,"'")}">
+    <span class="spine"><span class="vn">${v.n}</span><span class="st">${v.sp||v.t}</span><span class="kd">${v.kind.split(" · ")[0].toUpperCase()}</span></span>
+    <span class="cover"><span class="band"></span><span class="in"><span class="vn">VOL. ${v.n} · ${v.years}</span><h3>${v.t}</h3><span class="kd">${v.kind}</span></span>
+      ${v.img?`<span class="img" style="background-image:url('${v.img}')"></span>`:`<span class="img type">${v.typ||""}</span>`}</span>
+  </button>`).join("");
+document.getElementById("listOl").innerHTML = V.map((v,i)=>`<li><button data-open-i="${i}"><span class="n">${v.n}</span>${v.t}</button><span class="k">${v.kind} · ${v.years}</span></li>`).join("");
+const books = [...row.children];
 
-const reveals = document.querySelectorAll('.reveal');
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('in');
-      io.unobserve(entry.target);
-    }
+function layout(){
+  books.forEach((b,i)=>b.classList.toggle("on", i===active));
+  requestAnimationFrame(()=>{
+    // centre the active book using its target width
+    const st = document.getElementById("stage").clientWidth;
+    const H = books[0].offsetHeight;
+    const spineW = H*0.15, gap = 10;
+    const target = H*(innerWidth<=640?.62:.68);
+    const left = active*(spineW+gap);
+    const x = st/2 - (left + target/2);
+    row.style.transform = `translateX(${x}px)`;
   });
-}, { threshold: 0.08, rootMargin: '0px 0px -80px 0px' });
-reveals.forEach(el => io.observe(el));
-</script>
+  const v = V[active];
+  cap.innerHTML = `<div class="t">${v.t}</div><div class="s">Vol. ${v.n} · ${v.kind} · ${v.years}</div>`;
+}
+function go(i){ active = (i+V.length)%V.length; layout(); }
+document.getElementById("prev").onclick = ()=>go(active-1);
+document.getElementById("next").onclick = ()=>go(active+1);
+document.getElementById("openBtn").onclick = ()=>openVol(active);
+row.addEventListener("click", e=>{ const b=e.target.closest(".book"); if(!b) return; const i=+b.dataset.i; if(i===active) openVol(i); else go(i); });
+addEventListener("resize", layout);
 
+/* touch swipe */
+let x0=null; const stageEl=document.getElementById("stage");
+stageEl.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
+stageEl.addEventListener("touchend",e=>{ if(x0===null) return; const dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) go(active+(dx<0?1:-1)); x0=null; });
+
+/* reading sheet */
+const sheet=document.getElementById("sheet"), read=document.getElementById("read");
+let reading=-1;
+function openVol(i){
+  reading=i; const v=V[i];
+  read.style.setProperty("--c", v.c);
+  read.innerHTML = `<div class="band"></div><div class="lbl">Vol. ${v.n} · ${v.kind} · ${v.years}</div><h2 id="sheetTitle">${v.t}</h2>${v.body}`;
+  document.getElementById("sheetVol").textContent = `Vol. ${v.n} of ${V.length}`;
+  sheet.classList.add("show"); sheet.scrollTop=0; document.body.style.overflow="hidden";
+  history.replaceState(null,"","#"+v.id);
+  document.getElementById("closeBtn").focus();
+}
+function closeVol(){ sheet.classList.remove("show"); document.body.style.overflow=""; if(reading>=0){ go(reading); } reading=-1; history.replaceState(null,"","#library"); }
+document.getElementById("closeBtn").onclick = closeVol;
+document.getElementById("sPrev").onclick = ()=>openVol((reading-1+V.length)%V.length);
+document.getElementById("sNext").onclick = ()=>openVol((reading+1)%V.length);
+document.addEventListener("click", e=>{
+  const a=e.target.closest("[data-open-i]"); if(a){ openVol(+a.dataset.openI); return; }
+  const c=e.target.closest("[data-open]"); if(c){ openVol(V.findIndex(v=>v.id===c.dataset.open)); }
+});
+document.addEventListener("keydown", e=>{
+  if(sheet.classList.contains("show")){ if(e.key==="Escape") closeVol(); return; }
+  const lib=document.getElementById("library").getBoundingClientRect();
+  if(lib.top < innerHeight && lib.bottom > 0){
+    if(e.key==="ArrowRight"){ go(active+1); e.preventDefault(); }
+    if(e.key==="ArrowLeft"){ go(active-1); e.preventDefault(); }
+    if(e.key==="Enter" && !e.target.closest("a,button")){ openVol(active); }
+  }
+});
+layout();
+/* deep link: #ayni etc. */
+const h = location.hash.slice(1); const hi = V.findIndex(v=>v.id===h); if(hi>=0){ active=hi; layout(); openVol(hi); }
+</script>
 </body>
 </html>
