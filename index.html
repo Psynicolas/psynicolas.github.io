@@ -200,9 +200,8 @@ footer button{background:none;border:0;font:inherit;color:var(--ink2);text-decor
 
 <script>
 const V = [
-{id:"about", n:"I", kind:"Profile", t:"About me", years:"Spain", c:"var(--accent)", img:"", typ:"Psychologist by training. Learning architect by practice.",
- coverHtml:`<span class="cv-about"><span class="q">Psychologist by training.<br>Learning architect by practice.</span><span class="ps"><b>Learning design</b> that scales<br><b>Applied AI</b>, hands on<br><b>Evidence</b>, not impressions</span><span class="nm">Nicolas Fernández</span></span>`,
- body:`<p class="dek">Psychologist by training, learning architect by practice. For ten years I have designed learning that works at scale; today I make AI part of how it is designed, built and measured.</p>
+{id:"about", n:"I", kind:"Profile", t:"About me", years:"Spain", c:"var(--accent)", img:"assets/covers/portrait.jpg", pos:"50% 30%", typ:"Psychologist by training. Learning architect by practice.",
+ body:`<figure style="margin:0 0 22px"><img src="assets/covers/portrait.jpg" alt="Nicolas Fernández" style="max-width:320px"></figure><p class="dek">Psychologist by training, learning architect by practice. For ten years I have designed learning that works at scale; today I make AI part of how it is designed, built and measured.</p>
  <div class="stats">
   <div><span class="lbl">Now</span><b>AI Learning Journey Architect at a global software company</b></div>
   <div><span class="lbl">Built</span><b>Ayni-IA, a RAG assistant for teachers, presented at UN COP29</b></div>
@@ -218,13 +217,14 @@ const V = [
  <h4>How I work</h4><p>I start from the people who will use a tool, teachers, trainers or learners, and from what success should look like for them. Then I build the smallest thing that can be tested, decide in advance how it will be judged, and iterate. Most of my work sits where learning science, public-sector and partner realities, and AI meet.</p>
  <h4>Beyond work</h4><p>Author of <i>Education for the 21st Century</i> (2021). Spanish and English (C1). Based in Spain, open to relocation.</p>
  <div class="links"><a class="btn" href="#contact" onclick="document.getElementById('closeBtn').click()">Get in touch</a></div>`},
-{id:"career", n:"II", kind:"Career", t:"Roles", years:"2012 – now", c:"var(--c-career)", img:"", typ:"Five roles, one thread: learning that works at scale.",
+{id:"career", n:"II", kind:"Career", t:"Roles", years:"2012 – now", c:"var(--c-career)", img:"assets/covers/speaking.jpg", pos:"45% 30%", typ:"Five roles, one thread: learning that works at scale.",
  body:`<p class="dek">Five roles, one thread: designing learning that works at scale, and lately, making AI part of how it is designed.</p>
  <div class="role"><span class="y">Aug 2026 – present · Remote, Europe</span><h5>AI Learning Journey Architect · Global data and analytics software company</h5><p>Architecting AI-augmented learning systems for a global learning platform, between learning strategy and technical implementation: AI-ready content, evaluation of AI tools before they scale, and tooling compared by capability rather than vendor. See volumes III and IV.</p></div>
  <div class="role"><span class="y">Mar 2026 – Aug 2026 · Spain</span><h5>Head of Learning · EdTech academy</h5><p>Led the pedagogical architecture of the platform&rsquo;s RAG-based AI companion, adaptive learning paths, a validated teaching-quality measurement model and the full trainer lifecycle. Authored the method whitepaper and operational playbook, and encoded parts of the method as chained AI skills (volume VIII).</p></div>
  <div class="role"><span class="y">2024 – 2025 · Remote, USA</span><h5>Advanced AI Data Trainer · Invisible Technologies</h5><p>Trained and evaluated LLMs for leading AI labs, aligning model outputs with human-centred design and adult learning standards.</p></div>
  <div class="role"><span class="y">2018 – 2025 · Chile</span><h5>Director of Research, Product &amp; Learning Design · Filantropía Cortés Solari</h5><p>Co-created Ayni-IA (volume V), scaled Profes en Red to 10+ Latin American countries (volume IX), represented the foundation network before Chile&rsquo;s Ministry of Education, UNESCO and universities, and led the UNESCO-backed COEDUXII conference.</p></div>
  <div class="role"><span class="y">2012 – 2016 · Chile</span><h5>Training &amp; Evaluation Consultant · Cahuala Consultores and Municipality of La Reina</h5><p>Client-facing consulting: needs assessments, train-the-trainer programs, learning materials and impact evaluations for companies and public-sector initiatives. Clients included Metro de Santiago.</p></div>
+ <figure><img src="assets/covers/speaking.jpg" alt="Nicolas Fernández presenting at the COEDUXII conference"><figcaption>Presenting at COEDUXII, the UNESCO-backed conference I led for three editions.</figcaption></figure>
  <h4>Education</h4><ul><li>PhD candidate in EdTech, AI in adult learning · Universidad de Sevilla</li><li>MSc in Social Research Methods · Universidad Diego Portales</li><li>BSc in Psychology · Universidad Diego Portales · certificates in clinical psychology and coaching</li></ul>`},
 {id:"chatbot", n:"III", kind:"Evaluation · AI agent", t:"Is the chatbot ready?", years:"2026", c:"var(--c-eval)", img:"assets/covers/chatbot.jpg",
  body:`<p class="dek">A support chatbot was meant to answer partners&rsquo; license questions with training content, so they could solve common issues without opening a ticket. Before tuning anything, I set out to measure whether it could.</p>
@@ -288,10 +288,11 @@ const V = [
  <figure><img src="assets/covers/journey-modules.jpg" alt="Module journey map"><figcaption>Learning journey across eight modules.</figcaption></figure>
  <figure><img src="assets/covers/facilitators.jpg" alt="Facilitator development journey"><figcaption>Path to Mastery: the facilitator development journey.</figcaption></figure>
  <div class="lesson">Design within constraints sparks innovation. Free tools forced modular thinking that became a teaching advantage.</div>`},
-{id:"research", n:"X", kind:"Research", t:"Research and writing", years:"2013 – now", c:"var(--c-research)", img:"", typ:"Measurement before claims.",
+{id:"research", n:"X", kind:"Research", t:"Research and writing", years:"2013 – now", c:"var(--c-research)", img:"assets/covers/book.jpg", pos:"50% 40%", typ:"Measurement before claims.",
  body:`<p class="dek">Measurement before claims: the research thread behind the rest of the library.</p>
  <h4>PhD in progress · Universidad de Sevilla</h4><p>A standardised instrument on teacher AI self-efficacy for Hispanic America, anchored in DigCompEdu, to allow cross-country comparison of teacher readiness and inform AI-in-education policy. Not yet published.</p>
  <h4>Book · 2021</h4><p><i>Education for the 21st Century: A Guide for Decision-Makers.</i> Socio-emotional learning, sustainability and digital pedagogy; the foundation for the curriculum of Profes en Red.</p>
+ <figure><img src="assets/covers/book.jpg" alt="Cover of Educación para el siglo XXI" style="max-width:300px"><figcaption>Published in Spanish as <i>Educación para el siglo XXI: guía para tomadores de decisiones</i>.</figcaption></figure>
  <div class="links"><a class="btn ghost" href="https://drive.google.com/file/d/1nslipccixl6wIWKWbaiZpNCUiFtaaZGx/view?usp=sharing" target="_blank" rel="noopener">Read the book ↗</a></div>
  <h4>Auditing the student voice</h4><p>A methodological audit of a post-session survey at a fast-growing EdTech: four validity threats (order bias, double negation, mixed scales, entangled constructs) and a redesign built on three converging signals. The instrument was being used for decisions about trainers and programs; after the redesign, cross-program comparisons became defensible.</p>
  <div class="lesson">Data governance is a learning-design problem disguised as an operations problem.</div>
@@ -311,7 +312,7 @@ row.innerHTML = V.map((v,i)=>`
   <button class="book" style="--c:${v.c}" data-i="${i}" aria-label="Volume ${v.n}: ${v.t.replace(/&rsquo;/g,"'")}">
     <span class="spine"><span class="vn">${v.n}</span><span class="st">${v.sp||v.t}</span><span class="kd">${v.kind.split(" · ")[0].toUpperCase()}</span></span>
     <span class="cover"><span class="band"></span><span class="in"><span class="vn">VOL. ${v.n} · ${v.years}</span><h3>${v.t}</h3><span class="kd">${v.kind}</span></span>
-      ${v.coverHtml?`<span class="img about">${v.coverHtml}</span>`:v.img?`<span class="img" style="background-image:url('${v.img}')"></span>`:`<span class="img type">${v.typ||""}</span>`}</span>
+      ${v.img?`<span class="img" style="background-image:url('${v.img}');background-position:${v.pos||'center'}"></span>`:`<span class="img type">${v.typ||""}</span>`}</span>
   </button>`).join("");
 document.getElementById("listOl").innerHTML = V.map((v,i)=>`<li><button data-open-i="${i}"><span class="n">${v.n}</span>${v.t}</button><span class="k">${v.kind} · ${v.years}</span></li>`).join("");
 const books = [...row.children];
