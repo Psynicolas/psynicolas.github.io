@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knowledge Tree · documentation architecture (portfolio demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<style>
+
+
+
+
+:root{
+  --serif:"Cormorant Garamond","Apple Garamond",Georgia,serif;
+  --sans:"Inter",system-ui,-apple-system,sans-serif;
+  /* alchemical canvas — deep petroleum teal */
+  --void-1:#173a40; --void-2:#0f2b30; --void-3:#0a1f23; --void-4:#071619;
+  /* documents — gold / amber */
+  --gold:#E9B949; --gold-bright:#F5CD47; --amber:#C98A2E;
+  --gold-line:rgba(233,185,73,0.30);
+  --gold-soft:rgba(233,185,73,0.55);
+  /* core — cyan */
+  --cyan:#8BE3B5; --cyan-dim:#5DB892;
+  /* ink / text */
+  --paper:#EFF3F2; --paper-dim:#A9BcBc; --paper-mute:#7C9091;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+}
+*,*::before,*::after{box-sizing:border-box;}
+html,body{margin:0;height:100%;overflow:hidden;
+  background:
+    radial-gradient(125% 95% at 50% 30%, var(--void-1) 0%, var(--void-2) 40%, var(--void-3) 72%, var(--void-4) 100%);
+  color:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased;}
+body{display:flex;flex-direction:column;}
+
+/* parchment grain + vignette */
+.grain,.vignette{position:fixed;inset:0;pointer-events:none;z-index:1;}
+.grain{opacity:0.045;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='170' height='170'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");}
+.vignette{background:radial-gradient(125% 92% at 50% 46%, transparent 50%, rgba(4,12,14,0.62) 100%);}
+
+/* ---------- chrome ---------- */
+.topbar{position:relative;z-index:20;flex:0 0 auto;display:flex;align-items:flex-start;
+  justify-content:space-between;gap:30px;padding:26px 44px 16px;}
+.masthead{max-width:560px;}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--sans);font-size:11.5px;font-weight:500;
+  color:var(--cyan);letter-spacing:0.18em;text-transform:uppercase;
+  padding:6px 15px 7px;border:1px solid rgba(139,227,181,0.22);border-radius:999px;
+  background:rgba(139,227,181,0.06);}
+.eyebrow .dot{width:5px;height:5px;border-radius:50%;background:var(--cyan);}
+.masthead h1{margin:12px 0 0;font-family:var(--serif);font-weight:600;font-size:40px;line-height:0.96;
+  letter-spacing:0.004em;color:var(--paper);}
+.masthead h1 em{font-style:italic;font-weight:500;color:var(--gold-bright);}
+.masthead p{margin:9px 0 0;font-family:var(--sans);font-size:12.5px;line-height:1.5;color:var(--paper-mute);
+  letter-spacing:-0.01em;max-width:430px;}
+
+.topbar-right{display:flex;flex-direction:column;align-items:flex-end;gap:16px;flex:0 0 auto;}
+.brand-note{font-family:var(--sans);font-size:10.5px;letter-spacing:0.18em;text-transform:uppercase;color:var(--paper-mute);}
+
+.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;
+  padding:11px 16px;border:1px solid rgba(255,255,255,0.07);border-radius:13px;
+  background:rgba(8,22,25,0.45);backdrop-filter:blur(8px);}
+.legend .cap{font-family:var(--sans);font-size:9.5px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--paper-mute);margin-right:4px;}
+.legend .row{display:flex;align-items:center;gap:9px;font-family:var(--sans);font-size:12px;color:var(--paper-dim);
+  letter-spacing:-0.01em;padding-left:14px;border-left:1px solid rgba(255,255,255,0.08);}
+.legend .row:first-of-type{border-left:0;padding-left:0;}
+.legend .row b{color:var(--paper);font-weight:500;}
+.legend .swatch{position:relative;width:22px;height:22px;flex:0 0 auto;border-radius:50%;}
+.sw-core{border:1.5px solid var(--cyan);background:radial-gradient(circle at 50% 40%,rgba(139,227,181,0.28),rgba(139,227,181,0.04));
+  box-shadow:0 0 0 3px rgba(139,227,181,0.10);}
+.sw-live{border:1.5px solid var(--gold-soft);background:radial-gradient(circle at 50% 40%,rgba(233,185,73,0.34),rgba(233,185,73,0.05));}
+.sw-wip{border:1.5px dashed var(--gold-soft);background:rgba(233,185,73,0.05);}
+
+.hint{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:20;font-family:var(--sans);
+  font-size:12px;color:var(--paper-mute);letter-spacing:0.01em;display:flex;align-items:center;gap:8px;
+  transition:opacity .4s var(--ease);}
+.hint .k{color:var(--gold-bright);font-size:15px;line-height:0;}
+
+/* ---------- zoom controls ---------- */
+.zoom{position:fixed;right:30px;bottom:26px;z-index:20;display:flex;flex-direction:column;gap:8px;}
+.zbtn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  font-family:var(--serif);font-size:22px;line-height:1;color:var(--gold-bright);
+  border:1px solid var(--gold-line);background:rgba(8,22,25,0.6);backdrop-filter:blur(8px);
+  transition:.25s var(--ease);}
+.zbtn:hover{border-color:var(--gold-soft);background:rgba(233,185,73,0.08);transform:translateY(-1px);}
+.zbtn:active{transform:translateY(0) scale(0.94);}
+.zbtn.zfit{font-size:17px;}
+
+/* ---------- stage ---------- */
+.field{position:relative;flex:1 1 auto;min-height:0;z-index:5;display:flex;align-items:center;justify-content:center;
+  cursor:grab;touch-action:none;}
+.field.grabbing{cursor:grabbing;}
+.field.grabbing .node{cursor:grabbing;}
+.stage{position:relative;flex:0 0 auto;transform-origin:center center;will-change:transform;}
+.stage svg.links{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
+
+/* senderos */
+.edge-base{fill:none;stroke:var(--gold);stroke-width:7.5;opacity:0.06;stroke-linecap:round;}
+.edge-line{fill:none;stroke:url(#senda);stroke-width:2.2;opacity:0.44;stroke-linecap:round;
+  transition:opacity .45s var(--ease),stroke-width .45s var(--ease);}
+.edge-flow{fill:none;stroke:var(--cyan);stroke-width:1.8;opacity:0;stroke-linecap:round;
+  stroke-dasharray:4 15;}
+g.edge.extra .edge-line{stroke-dasharray:6 9;opacity:0.32;}
+g.edge.sibling .edge-base{stroke-width:5;opacity:0.05;}
+g.edge.sibling .edge-line{stroke:var(--cyan);stroke-dasharray:2 7;opacity:0.5;stroke-width:1.8;}
+g.edge.sibling.lit .edge-line{opacity:0.95;stroke-width:2.4;}
+g.edge.lit .edge-line{opacity:0.92;stroke-width:2.7;}
+g.edge.lit .edge-flow{opacity:0.85;animation:flow 1.5s linear infinite;}
+g.edge.dim .edge-line{opacity:0.1;}
+@keyframes flow{to{stroke-dashoffset:-38;}}
+
+.ring{fill:none;}
+.tick{stroke:var(--gold);stroke-linecap:round;}
+.mdot{fill:var(--gold);}
+
+/* ---------- nodes ---------- */
+.node{position:absolute;transform:translate(-50%,-50%);z-index:6;background:none;border:0;padding:0;
+  cursor:pointer;font-family:inherit;}
+.orb{position:relative;width:100%;height:100%;border-radius:50%;display:grid;place-items:center;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),filter .35s var(--ease);}
+/* engraved double-ring on every orb */
+.orb::before{content:"";position:absolute;inset:14%;border-radius:50%;pointer-events:none;z-index:1;}
+/* hover aura halo — concentric ring + soft glow, tinted per node type */
+.orb::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:0;
+  border:1px solid rgba(var(--aura),0.55);opacity:0;transform:scale(0.82);
+  transition:opacity .4s var(--ease),transform .4s var(--ease),box-shadow .4s var(--ease);}
+.node:hover .orb::after{opacity:1;transform:scale(1.34);
+  box-shadow:0 0 0 1px rgba(var(--aura),0.12), 0 0 26px rgba(var(--aura),0.30);}
+.orb .iso{width:46%;height:46%;position:relative;z-index:2;}
+.lab{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:16px;width:176px;
+  font-family:var(--serif);font-weight:600;font-size:17.5px;line-height:1.1;text-align:center;
+  color:var(--paper);letter-spacing:0.002em;text-wrap:balance;transition:color .3s var(--ease);}
+
+/* sizes */
+.node{--aura:233,185,73;}
+.node.concepto{width:158px;height:158px;--aura:139,227,181;}
+.node.live{width:90px;height:90px;}
+.node.wip{width:86px;height:86px;}
+
+/* live — solid gold sphere, engraved glyph */
+.node.live .orb{border:1.5px solid rgba(245,205,71,0.92);
+  background:
+    radial-gradient(circle at 37% 28%, rgba(255,243,196,0.96) 0%, rgba(245,205,71,0.78) 24%, rgba(201,138,46,0.72) 60%, rgba(120,72,24,0.7) 100%);
+  box-shadow:0 6px 22px rgba(0,0,0,0.35), 0 0 24px rgba(233,185,73,0.28),
+    inset 0 -7px 15px rgba(74,42,10,0.6), inset 0 5px 13px rgba(255,244,200,0.55);}
+.node.live .orb::before{border:1px solid rgba(74,42,10,0.32);box-shadow:inset 0 0 0 1px rgba(255,244,200,0.22);}
+
+/* wip — ghost sphere, dashed ring */
+.node.wip .orb{border:1.7px dashed rgba(233,185,73,0.7);
+  background:radial-gradient(circle at 40% 32%, rgba(233,185,73,0.20) 0%, rgba(233,185,73,0.07) 52%, rgba(18,42,46,0.42) 100%);
+  box-shadow:0 4px 16px rgba(0,0,0,0.25), 0 0 16px rgba(233,185,73,0.10), inset 0 0 16px rgba(233,185,73,0.06);}
+.node.wip .orb::before{border:1px dashed rgba(233,185,73,0.22);}
+.node.wip .lab{color:var(--paper-dim);font-style:italic;font-weight:500;}
+
+/* core node: luminous sphere with the academy glyph */
+.node.concepto .orb{border:1.6px solid rgba(139,227,181,0.92);
+  background:
+    radial-gradient(circle at 39% 28%, rgba(226,250,238,0.97) 0%, rgba(150,232,190,0.66) 26%, rgba(52,120,96,0.66) 62%, rgba(14,46,40,0.78) 100%);
+  box-shadow:0 8px 30px rgba(0,0,0,0.4), 0 0 0 6px rgba(139,227,181,0.07), 0 0 52px rgba(139,227,181,0.30),
+    inset 0 -9px 20px rgba(6,38,30,0.7), inset 0 7px 16px rgba(226,250,238,0.6);}
+.node.concepto .orb::before{border:1px solid rgba(6,40,32,0.4);box-shadow:inset 0 0 0 1px rgba(226,250,238,0.3);}
+.node.concepto .iso path{fill:rgba(10,40,46,0.86);}
+.node.concepto .lab{margin-top:40px;font-size:22px;font-weight:600;}
+
+/* concentric rings (concepto only) */
+.crown{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;
+  border:1px solid var(--cyan);pointer-events:none;}
+.crown.r1{width:196px;height:196px;opacity:0.24;}
+.crown.r2{width:242px;height:242px;opacity:0.13;border-style:dashed;}
+.crown.r3{width:296px;height:296px;opacity:0.06;}
+.crown.pulse{width:180px;height:180px;opacity:0;animation:halo 4s var(--ease) infinite;}
+@keyframes halo{0%{opacity:0.4;transform:translate(-50%,-50%) scale(1);}70%{opacity:0;transform:translate(-50%,-50%) scale(1.55);}100%{opacity:0;}}
+
+/* states */
+.node:hover .orb{transform:scale(1.09);}
+.node.live:hover .orb{box-shadow:0 6px 22px rgba(0,0,0,0.35),0 0 34px rgba(233,185,73,0.42),inset 0 -7px 15px rgba(74,42,10,0.55),inset 0 5px 13px rgba(255,244,200,0.6);}
+.node.wip:hover .orb{border-color:var(--gold-bright);box-shadow:0 4px 16px rgba(0,0,0,0.25),0 0 22px rgba(233,185,73,0.24),inset 0 0 16px rgba(233,185,73,0.10);}
+.node:hover .lab{color:#fff;}
+.node.active .orb{box-shadow:0 0 0 5px rgba(139,227,181,0.12),0 8px 30px rgba(0,0,0,0.4),0 0 38px rgba(139,227,181,0.34)!important;}
+.node.faded{opacity:0.24;}
+.node.faded .orb{filter:saturate(0.45);}
+.node .orb,.node .lab{transition:opacity .4s var(--ease),transform .35s var(--ease),color .3s var(--ease),box-shadow .35s var(--ease),filter .35s var(--ease);}
+
+/* ---------- tooltip ---------- */
+.tooltip{position:fixed;z-index:40;max-width:268px;padding:13px 16px;pointer-events:none;
+  background:rgba(11,28,32,0.93);border:1px solid var(--gold-line);border-radius:12px;
+  box-shadow:0 14px 40px rgba(0,0,0,0.5);backdrop-filter:blur(10px);
+  opacity:0;transform:translateY(5px);transition:opacity .2s var(--ease),transform .2s var(--ease);}
+.tooltip.show{opacity:1;transform:translateY(0);}
+.tooltip .tt-name{font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.05;color:var(--paper);}
+.tooltip .tt-hover{font-family:var(--sans);font-size:12.5px;line-height:1.4;color:var(--paper-dim);margin-top:5px;letter-spacing:-0.01em;}
+
+/* ---------- ficha panel ---------- */
+.scrim{position:fixed;inset:0;z-index:30;background:rgba(6,16,18,0.5);backdrop-filter:blur(2px);
+  opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s var(--ease);}
+.scrim.show{opacity:1;visibility:visible;}
+.panel{position:fixed;top:0;right:0;height:100%;width:464px;max-width:100vw;z-index:31;
+  background:linear-gradient(180deg,#103035 0%,#0b2429 100%);
+  border-left:1px solid var(--gold-line);box-shadow:-30px 0 80px rgba(0,0,0,0.5);
+  transform:translateX(100%);transition:transform .5s var(--ease);display:flex;flex-direction:column;}
+.panel.show{transform:translateX(0);}
+.panel .scroll{overflow-y:auto;padding:52px 42px 48px;height:100%;}
+.panel .scroll::-webkit-scrollbar{width:7px;}
+.panel .scroll::-webkit-scrollbar-thumb{background:var(--gold-line);border-radius:9px;}
+.panel .close{position:absolute;top:24px;right:24px;width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.04);color:var(--paper);
+  font-size:17px;cursor:pointer;z-index:2;display:grid;place-items:center;transition:.3s var(--ease);}
+.panel .close:hover{border-color:var(--gold-soft);color:var(--gold-bright);transform:rotate(90deg);}
+
+.p-chip{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:11px;font-weight:500;
+  letter-spacing:0.16em;text-transform:uppercase;padding:6px 13px 7px;border-radius:999px;}
+.p-chip .pip{width:7px;height:7px;border-radius:50%;}
+.p-chip.live{color:var(--gold-bright);border:1px solid var(--gold-line);background:rgba(233,185,73,0.07);}
+.p-chip.live .pip{background:var(--gold-bright);}
+.p-chip.wip{color:#d8c79a;border:1px dashed rgba(233,185,73,0.5);background:transparent;}
+.p-chip.wip .pip{background:transparent;border:1px solid #d8c79a;}
+.p-chip.concepto{color:var(--cyan);border:1px solid rgba(139,227,181,0.28);background:rgba(139,227,181,0.07);}
+.p-chip.concepto .pip{background:var(--cyan);}
+
+.p-title{margin:18px 0 0;font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.0;
+  letter-spacing:0.004em;color:var(--paper);}
+.p-version{margin:11px 0 0;font-family:var(--sans);font-size:13px;color:var(--paper-mute);letter-spacing:0.01em;}
+.p-version b{color:var(--gold-bright);font-weight:500;}
+.p-rule{height:1px;background:linear-gradient(90deg,var(--gold-soft),transparent);margin:24px 0;}
+.p-flabel{font-family:var(--sans);font-size:10.5px;letter-spacing:0.2em;text-transform:uppercase;color:var(--paper-mute);margin-bottom:10px;}
+.p-body{font-family:var(--sans);font-size:15.5px;line-height:1.6;color:var(--paper-dim);letter-spacing:-0.01em;}
+.mv{margin-top:16px;padding:18px 20px 19px;border:1px solid rgba(255,255,255,0.08);border-radius:15px;
+  background:rgba(139,227,181,0.035);position:relative;overflow:hidden;}
+.mv h4{margin:0;font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--cyan);}
+.mv p{margin:10px 0 0;font-family:var(--serif);font-weight:500;font-size:18px;line-height:1.34;
+  color:var(--paper);letter-spacing:0.004em;}
+
+.p-doc{margin-top:32px;}
+.doc-btn{display:flex;align-items:center;gap:12px;width:100%;padding:15px 18px;border-radius:13px;
+  font-family:var(--sans);font-size:14.5px;text-align:left;cursor:not-allowed;
+  border:1px dashed rgba(255,255,255,0.16);background:rgba(255,255,255,0.025);color:var(--paper-mute);
+  transition:.25s var(--ease);}
+.doc-btn .ic{width:18px;height:18px;flex:0 0 auto;opacity:0.75;}
+.doc-btn .meta{display:flex;flex-direction:column;gap:2px;}
+.doc-btn .meta b{color:var(--paper-dim);font-weight:500;text-decoration:underline;text-decoration-color:var(--gold-line);text-underline-offset:3px;}
+.doc-btn .ext{margin-left:auto;color:var(--gold-bright);font-size:16px;opacity:0;transition:.25s var(--ease);}
+.doc-btn.ready{cursor:pointer;border-style:solid;border-color:var(--gold-line);color:var(--paper);}
+.doc-btn.ready:hover{background:rgba(233,185,73,0.07);border-color:var(--gold-soft);}
+.doc-btn.ready:hover .meta b{text-decoration-color:var(--gold-bright);}
+.doc-btn.ready:hover .ext{opacity:1;transform:translate(2px,-2px);}
+
+.p-children{margin-top:30px;}
+.p-children a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:11px;
+  font-family:var(--sans);font-size:14.5px;color:var(--paper);text-decoration:none;cursor:pointer;
+  border:1px solid transparent;transition:.25s var(--ease);}
+.p-children a .pip{width:8px;height:8px;border-radius:50%;flex:0 0 auto;}
+.p-children a .pip.live{background:var(--gold-bright);}
+.p-children a .pip.wip{background:transparent;border:1px solid #d8c79a;}
+.p-children a:hover{background:rgba(233,185,73,0.06);border-color:rgba(233,185,73,0.2);}
+.p-children a .arr{margin-left:auto;color:var(--gold-bright);opacity:0;transition:.25s var(--ease);}
+.p-children a:hover .arr{opacity:1;transform:translateX(3px);}
+
+@media (max-width:560px){
+  .panel{width:100vw;}
+  .masthead h1{font-size:34px;} .masthead{max-width:74vw;}
+  .brand-note{display:none;} .legend{display:none;} .hint{display:none;}
+}
+@media (prefers-reduced-motion:reduce){
+  g.edge.lit .edge-flow{animation:none!important;}
+  .crown.pulse{animation:none!important;}
+}
+
+/* ---------- print ---------- */
+@page{size:landscape;margin:8mm;}
+@media print{
+  html,body{overflow:visible;height:auto;background:var(--void-3)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .vignette,.grain,.tooltip,.hint,.scrim,.panel{display:none!important;}
+  .topbar{padding:0 0 4mm;}
+  .field{display:block;flex:none;}
+  .stage{transform-origin:top center;margin:0 auto;}
+}
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="vignette"></div>
+
+<div class="topbar">
+  <header class="masthead">
+    <span class="eyebrow"><span class="dot"></span>Documentation architecture · Waypoint Academy</span>
+    <h1>The Knowledge <em>Tree</em></h1>
+    <p>The founding documents of a teaching method, flowing from the conceptual to the operational. Each document hangs from the one it derives from.</p>
+  </header>
+  <div class="topbar-right">
+    <div class="brand-note">Portfolio demo · fictional academy</div>
+    <div class="legend">
+      <span class="cap">Status</span>
+      <div class="row"><span class="swatch sw-core"></span><span><b>Core</b></span></div>
+      <div class="row"><span class="swatch sw-live"></span><span><b>Live</b></span></div>
+      <div class="row"><span class="swatch sw-wip"></span><span><b>In progress</b></span></div>
+    </div>
+  </div>
+</div>
+
+<div class="field">
+  <div class="stage" id="stage">
+    <svg class="links" id="links" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+    <div id="nodes"></div>
+  </div>
+</div>
+
+<div class="hint" id="hint"><span class="k">◇</span>Drag to move · scroll to zoom · click an orb to open its card</div>
+
+<div class="zoom" id="zoom">
+  <button class="zbtn" id="zin" aria-label="Zoom in">+</button>
+  <button class="zbtn" id="zout" aria-label="Zoom out">−</button>
+  <button class="zbtn zfit" id="zreset" aria-label="Fit to view">⤢</button>
+</div>
+
+<div class="tooltip" id="tooltip">
+  <div class="tt-name" id="ttName"></div>
+  <div class="tt-hover" id="ttHover"></div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" aria-hidden="true">
+  <button class="close" id="close" aria-label="Close card">✕</button>
+  <div class="scroll" id="panelBody"></div>
+</aside>
+
+<script>
+/* DATA: edit this array without touching the render. status: "concepto" | "live" | "wip" */
+const knowledgeTreeData = [
+  { id:"metodo", parent:null, status:"concepto", glyph:"iso",
+    label:"Waypoint DNA", version:"Core · DNA of the method", link:"",
+    hover:"The founding promise: From Zero to Practitioner.",
+    description:"The DNA of the academy. Everything flows from this core: learning that entertains, a fast-changing technology landscape, and the promise From Zero to Practitioner: the greatest change in the shortest time.",
+    mision:"Turn people into confident builders with new technology, through learning that changes what they can do.",
+    vision:"Be the academy with the highest learner satisfaction and the first choice for adults learning emerging technology." },
+  { id:"whitepaper", parent:"metodo", status:"live", glyph:"⚗",
+    label:"Whitepaper: the Waypoint Method", version:"v1.3", link:"",
+    hover:"Why the method works.",
+    description:"The single source of truth for teaching. Grounds the method in learning science and sets its six principles (cognitive load, retrieval practice, multimedia learning, adult learning, self-determination, ICAP). The first theoretical layer of the core." },
+  { id:"culture", parent:"whitepaper", status:"live", glyph:"❖",
+    label:"Method guide for everyone", version:"Live", link:"",
+    hover:"The method in plain language for the whole organisation.",
+    description:"A short, easy-to-read summary for anyone in the organisation. Explains the method, its DNA and its promise without reading the full whitepaper." },
+  { id:"playbook", parent:"whitepaper", status:"live", glyph:"△",
+    label:"Trainer Operational Playbook", version:"v1.0", link:"",
+    hover:"How to teach with the method.",
+    description:"The trainer toolkit: classroom tactics, stage communication and session structure. Specific trainer guides flow from it." },
+  { id:"guia_polls", parent:"playbook", status:"live", glyph:"◈",
+    label:"Poll Design Guide", version:"Live", link:"",
+    hover:"How to design session polls.",
+    description:"The first specific guide derived from the playbook. Covers retrieval polls and opening and closing confidence polls. Also encoded as an AI skill that drafts polls from a session brief." },
+  { id:"definicion", parent:"whitepaper", status:"live", glyph:"✥",
+    label:"Trainer Definition", version:"v1.0", link:"",
+    hover:"Who teaches and which competencies they need.",
+    description:"The shared frame for the role: four dimensions (technology, communication, inspiration, education) and the trainer DNA as a non-assessed entry condition." },
+  { id:"funciones", parent:"whitepaper", status:"live", glyph:"▽",
+    label:"Trainer Functions", version:"Live", link:"",
+    hover:"The operational duties of the role.",
+    description:"The concrete operational duties of a trainer. Together with the Trainer Definition, it feeds onboarding, evaluation and the scorecard." },
+  { id:"eval_lh", parent:"definicion", status:"live", glyph:"✸",
+    label:"Trainer Evaluation Framework", version:"v0.2", link:"",
+    hover:"How trainers are evaluated.",
+    description:"Derived from the Trainer Definition and Functions: sets out what is evaluated and how." },
+  { id:"onboarding", parent:"definicion", status:"live", glyph:"◐",
+    label:"Trainer Onboarding", version:"Live", link:"",
+    hover:"The entry plan for new trainers.",
+    description:"What a trainer receives and learns when joining. The guest-trainer role and the onboarding game derive from it." },
+  { id:"scorecard", parent:"definicion", status:"live", glyph:"✦",
+    label:"Trainer Scorecard", version:"Live", link:"",
+    hover:"A quality scorecard for trainers in class.",
+    description:"An instrument to measure and give feedback on real classroom performance, across three layers: compliance, teaching principles and the four dimensions." },
+  { id:"guia_eval", parent:"scorecard", status:"live", glyph:"✶",
+    label:"Scorecard User Guide", version:"Live", link:"",
+    hover:"How to use the scorecard.",
+    description:"Explains the scorecard criteria so evaluators apply them consistently." },
+  { id:"colaborador", parent:"onboarding", status:"live", glyph:"◑",
+    label:"Guest Trainer Role", version:"Live", link:"",
+    hover:"The guest-trainer role.",
+    description:"Defines the guest trainer, derived from Trainer Onboarding." },
+  { id:"videojuego", parent:"colaborador", status:"live", glyph:"◓",
+    label:"Onboarding Game", version:"Live", linkLabel:"Play the game", link:"../onboarding-game/",
+    hover:"A game-based onboarding experience.",
+    description:"An interactive onboarding experience: five stages and a final boss that test the method, the role, the tools and stage presence. Derived from Trainer Onboarding and the Guest Trainer Role." },
+  { id:"coach", parent:"whitepaper", status:"live", glyph:"✶",
+    label:"Coach Definition and Functions", version:"Live", link:"",
+    hover:"Who the coach is and what they do.",
+    description:"Defines the coach role: functions, competencies and place in the system. Derived from the whitepaper and the Trainer Definition." },
+  { id:"manual", parent:"whitepaper", status:"live", glyph:"⬡",
+    label:"Program Design Manual", version:"v0.2", linkLabel:"See the pipeline demo", link:"../course-pipeline/",
+    hover:"How a full program is designed.",
+    description:"The workflow for creating learning products, from market analysis to program evaluation. Operationalised as a chain of AI skills: partner questionnaire, program architecture, class grid and documents." },
+  { id:"guia_sesion", parent:"manual", status:"live", glyph:"✶",
+    label:"Session Design Guide", version:"v0.1", link:"",
+    hover:"Step by step to design a session.",
+    description:"A seven-stage workflow, from the brief to poll validation. Its first stage is encoded as an AI skill that writes the session brief." },
+  { id:"ljm", parent:"manual", status:"live", glyph:"❉",
+    label:"Learning Journey Maps", version:"v0.1", linkLabel:"Open the program map", link:"../learning-journey-map/",
+    hover:"The learner&rsquo;s emotional and cognitive journey.",
+    description:"Macro (program) and micro (session) maps based on the hero&rsquo;s journey." }
+];
+
+/* =====================================================================
+   RENDER (D3 v7, top-down tree layout)
+   ===================================================================== */
+(function(){
+  const byId = Object.fromEntries(knowledgeTreeData.map(d=>[d.id,d]));
+  const STATUS_LABEL = { concepto:"Core", live:"Live", wip:"In progress" };
+  const ISO = '<svg class="iso" viewBox="0 0 112 116" xmlns="http://www.w3.org/2000/svg"><path d="M8 20 L34 100 L56 46 L78 100 L104 20 L88 20 L78 58 L56 6 L34 58 L24 20 Z"/></svg>';
+  let didPan = false;
+
+  const HGAP = 272, VGAP = 244, PAD_X = 180, PAD_TOP = 166, PAD_BOT = 140;
+
+  // hierarchy + tidy tree
+  const root = d3.stratify().id(d=>d.id).parentId(d=>d.parent)(knowledgeTreeData);
+  const layout = d3.tree()
+    .nodeSize([HGAP, VGAP])
+    .separation((a,b)=> a.parent===b.parent ? 1 : 1.32);
+  layout(root);
+
+  const all = root.descendants();
+  const xs = all.map(n=>n.x);
+  const minX = Math.min(...xs), maxX = Math.max(...xs);
+  const maxDepth = Math.max(...all.map(n=>n.depth));
+  const W = (maxX - minX) + PAD_X*2;
+  const H = maxDepth*VGAP + PAD_TOP + PAD_BOT;
+  all.forEach(n=>{ n.sx = (n.x - minX) + PAD_X; n.sy = n.depth*VGAP + PAD_TOP; });
+
+  // twin pair: Definition and Functions are siblings, centred over their three shared children
+  (function pairTwins(){
+    const defN = all.find(n=>n.id==="definicion");
+    const funN = all.find(n=>n.id==="funciones");
+    const kids = ["eval_lh","onboarding","scorecard"].map(id=>all.find(n=>n.id===id)).filter(Boolean);
+    if(!defN || !funN || kids.length<2) return;
+    const kidsCenter = (Math.min(...kids.map(k=>k.sx)) + Math.max(...kids.map(k=>k.sx)))/2;
+    const pairGap = 236;
+    defN.sx = kidsCenter - pairGap/2;
+    funN.sx = kidsCenter + pairGap/2;
+  })();
+
+  const stage = document.getElementById("stage");
+  const svg = document.getElementById("links");
+  const nodesEl = document.getElementById("nodes");
+  stage.style.width = W+"px";
+  stage.style.height = H+"px";
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+  const SVGNS = "http://www.w3.org/2000/svg";
+  const mk = (tag,attrs)=>{ const e=document.createElementNS(SVGNS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); return e; };
+
+  // gradient for the senderos
+  const defs = mk("defs",{});
+  const grad = mk("linearGradient",{id:"senda",x1:"0",y1:"0",x2:"0",y2:"1"});
+  grad.appendChild(mk("stop",{offset:"0%","stop-color":"#F5CD47","stop-opacity":"0.95"}));
+  grad.appendChild(mk("stop",{offset:"100%","stop-color":"#C98A2E","stop-opacity":"0.7"}));
+  defs.appendChild(grad);
+  svg.appendChild(defs);
+
+  // ---- alchemical astrolabe mandala behind the core ----
+  const core = all.find(n=>n.id==="metodo");
+  const mandala = mk("g",{});
+  // concentric circles
+  [[470,"#E9B949",0.05,"2 18"],[372,"#8BE3B5",0.06,null],[300,"#E9B949",0.045,"1 12"],[232,"#8BE3B5",0.05,null]]
+    .forEach(([r,col,op,dash])=>{
+      const c = mk("circle",{class:"ring",cx:core.sx,cy:core.sy,r:r/2,stroke:col,"stroke-opacity":op,"stroke-width":1});
+      if(dash) c.setAttribute("stroke-dasharray",dash);
+      mandala.appendChild(c);
+    });
+  // radial tick marks around the outer ring
+  const R1=151, R2=168, ticks=48;
+  for(let i=0;i<ticks;i++){
+    const a = (i/ticks)*Math.PI*2;
+    const long = i%4===0;
+    const r1 = long?R1-6:R1, r2 = long?R2+5:R2;
+    mandala.appendChild(mk("line",{class:"tick",
+      x1:core.sx+Math.cos(a)*r1, y1:core.sy+Math.sin(a)*r1,
+      x2:core.sx+Math.cos(a)*r2, y2:core.sy+Math.sin(a)*r2,
+      "stroke-opacity":long?0.16:0.08,"stroke-width":long?1.2:0.8}));
+  }
+  // faint ring of dots on the mid circle
+  const dots=12, Rd=186;
+  for(let i=0;i<dots;i++){
+    const a = (i/dots)*Math.PI*2 - Math.PI/2;
+    mandala.appendChild(mk("circle",{class:"mdot",cx:core.sx+Math.cos(a)*Rd,cy:core.sy+Math.sin(a)*Rd,r:1.4,"fill-opacity":0.18}));
+  }
+  svg.appendChild(mandala);
+
+  // secondary parent relationships (DAG): three documents also derive from Functions
+  const extraEdges = [["funciones","eval_lh"],["funciones","onboarding"],["funciones","scorecard"],["onboarding","videojuego"],["definicion","coach"]];
+  const parentsMap = {};
+  knowledgeTreeData.forEach(d=>{ parentsMap[d.id] = d.parent ? [d.parent] : []; });
+  extraEdges.forEach(([p,c])=>{ if(!parentsMap[c].includes(p)) parentsMap[c].push(p); });
+  const pos = {}; all.forEach(n=>{ pos[n.id] = {x:n.sx, y:n.sy}; });
+  const allEdges = [];
+  all.forEach(n=>{ if(n.parent) allEdges.push({parent:n.parent.id, child:n.id, extra:false}); });
+  extraEdges.forEach(([p,c])=> allEdges.push({parent:p, child:c, extra:true}) );
+
+  // senderos
+  function pathD(s,t){ const my=(s.y+t.y)/2; return `M${s.x},${s.y} C${s.x},${my} ${t.x},${my} ${t.x},${t.y}`; }
+  function pathSibling(s,t){ const mx=(s.x+t.x)/2; return `M${s.x},${s.y} Q${mx},${s.y+26} ${t.x},${t.y}`; }
+  const edgeGroups = {};
+  allEdges.forEach(e=>{
+    const d = pathD(pos[e.parent], pos[e.child]);
+    const g = mk("g",{class:"edge"+(e.extra?" extra":"")});
+    g.dataset.child = e.child; g.dataset.parent = e.parent;
+    ["edge-base","edge-line","edge-flow"].forEach(cls=> g.appendChild(mk("path",{class:cls,d})) );
+    svg.appendChild(g);
+    edgeGroups[e.parent+"__"+e.child] = g;
+  });
+
+  // sibling bond between Definition and Functions
+  (function siblingBond(){
+    if(!pos.definicion || !pos.funciones) return;
+    const d = pathSibling(pos.definicion, pos.funciones);
+    const g = mk("g",{class:"edge sibling"});
+    g.dataset.child = "funciones"; g.dataset.parent = "definicion";
+    ["edge-base","edge-line"].forEach(cls=> g.appendChild(mk("path",{class:cls,d})) );
+    svg.appendChild(g);
+    edgeGroups["definicion__funciones"] = g;
+  })();
+
+  // nodes
+  all.forEach(n=>{
+    const d = n.data;
+    const btn = document.createElement("button");
+    btn.className = "node "+d.status;
+    btn.style.left = (n.sx / W * 100)+"%";
+    btn.style.top  = (n.sy / H * 100)+"%";
+    btn.dataset.id = d.id;
+
+    if(d.status==="concepto"){
+      ["r3","r2","r1","pulse"].forEach(r=>{
+        const ring = document.createElement("span");
+        ring.className = "crown "+r; btn.appendChild(ring);
+      });
+    }
+    const orb = document.createElement("span"); orb.className="orb";
+    if(d.glyph === "iso"){ orb.innerHTML = ISO; }
+    btn.appendChild(orb);
+    const lab = document.createElement("span"); lab.className="lab"; lab.textContent=d.label; btn.appendChild(lab);
+
+    btn.addEventListener("click",()=>{ if(didPan) return; open(d.id); });
+    btn.addEventListener("mouseenter",e=>{ showTip(d,e); hover(d.id); });
+    btn.addEventListener("mousemove",moveTip);
+    btn.addEventListener("mouseleave",()=>{ hideTip(); if(!activeId) clearHL(); else highlight(activeId); });
+    nodesEl.appendChild(btn);
+  });
+
+  /* ---- lineage helpers (DAG-aware: a node may have several parents) ---- */
+  function ancestorsOf(id){
+    const set = new Set(); const stack=[id];
+    while(stack.length){ const cur=stack.pop(); if(set.has(cur)) continue; set.add(cur); (parentsMap[cur]||[]).forEach(p=>stack.push(p)); }
+    return set; // includes self + all ancestors across every parent path
+  }
+  function childrenOf(id){ return allEdges.filter(e=>e.parent===id).map(e=>byId[e.child]); }
+
+  function clearHL(){
+    Object.values(edgeGroups).forEach(g=>g.classList.remove("lit","dim"));
+    nodesEl.querySelectorAll(".node").forEach(el=>el.classList.remove("faded","active"));
+  }
+  function litEdge(g,set){ return set.has(g.dataset.child) && set.has(g.dataset.parent); }
+  function hover(id){
+    if(activeId) return;
+    const set = ancestorsOf(id);
+    Object.values(edgeGroups).forEach(g=> g.classList.toggle("lit", litEdge(g,set)) );
+  }
+  function highlight(id){
+    const set = ancestorsOf(id);
+    Object.values(edgeGroups).forEach(g=>{
+      const on = litEdge(g,set);
+      g.classList.toggle("lit", on);
+      g.classList.toggle("dim", !on);
+    });
+    nodesEl.querySelectorAll(".node").forEach(el=>{
+      el.classList.toggle("active", el.dataset.id===id);
+      el.classList.toggle("faded", !set.has(el.dataset.id));
+    });
+  }
+
+  /* ---- tooltip ---- */
+  const tip = document.getElementById("tooltip");
+  const ttName = document.getElementById("ttName");
+  const ttHover = document.getElementById("ttHover");
+  function showTip(d,e){ if(activeId) return; ttName.textContent=d.label; ttHover.textContent=d.hover; tip.classList.add("show"); moveTip(e); }
+  function moveTip(e){
+    const pad=16, w=tip.offsetWidth||268, h=tip.offsetHeight||90;
+    let x=e.clientX+18, y=e.clientY+18;
+    if(x+w+pad>innerWidth) x=e.clientX-w-18;
+    if(y+h+pad>innerHeight) y=e.clientY-h-18;
+    tip.style.left=x+"px"; tip.style.top=y+"px";
+  }
+  function hideTip(){ tip.classList.remove("show"); }
+
+  /* ---- ficha panel ---- */
+  const panel = document.getElementById("panel");
+  const scrim = document.getElementById("scrim");
+  const pbody = document.getElementById("panelBody");
+  const hintEl = document.getElementById("hint");
+  let activeId = null;
+
+  const docIcon = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>';
+
+  function render(d){
+    const st = d.status;
+    let h = "";
+    h += `<span class="p-chip ${st}"><span class="pip"></span>${STATUS_LABEL[st]}</span>`;
+    h += `<h2 class="p-title">${d.label}</h2>`;
+    h += `<div class="p-version">Version · <b>${d.version}</b></div>`;
+    h += `<div class="p-rule"></div>`;
+    h += `<div class="p-flabel">Description</div>`;
+    h += `<div class="p-body">${d.description}</div>`;
+
+    if(d.mision || d.vision){
+      if(d.mision) h += `<div class="mv"><h4>Mission</h4><p>${d.mision}</p></div>`;
+      if(d.vision) h += `<div class="mv"><h4>Vision</h4><p>${d.vision}</p></div>`;
+    }
+
+    // Documento
+    const ready = d.link && d.link.trim().length;
+    const lbl = d.linkLabel || "Open document";
+    h += `<div class="p-doc"><div class="p-flabel">Document</div>`;
+    if(ready){
+      h += `<a class="doc-btn ready" href="${d.link}" target="_top">${docIcon}<span class="meta"><b>${lbl}</b></span><span class="ext">↗</span></a>`;
+    } else {
+      h += `<div class="doc-btn">${docIcon}<span class="meta"><b>Internal document · not public</b></span></div>`;
+    }
+    h += `</div>`;
+
+    // emanaciones (hijos)
+    const kids = childrenOf(d.id);
+    if(kids.length){
+      h += `<div class="p-children"><div class="p-flabel">Flows into</div>`;
+      kids.forEach(k=>{
+        const pip = k.status==="wip" ? "wip" : (k.status==="concepto"?"live":"live");
+        h += `<a data-go="${k.id}"><span class="pip ${pip}"></span>${k.label}<span class="arr">→</span></a>`;
+      });
+      h += `</div>`;
+    }
+    pbody.innerHTML = h;
+    pbody.scrollTop = 0;
+    pbody.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",()=>open(a.dataset.go)));
+  }
+
+  function open(id){
+    const d = byId[id]; if(!d) return;
+    activeId = id; hideTip();
+    render(d); highlight(id);
+    panel.classList.add("show"); panel.setAttribute("aria-hidden","false");
+    scrim.classList.add("show");
+    hintEl.style.opacity = "0";
+  }
+  function close(){
+    activeId = null;
+    panel.classList.remove("show"); panel.setAttribute("aria-hidden","true");
+    scrim.classList.remove("show"); clearHL();
+    hintEl.style.opacity = "";
+  }
+  document.getElementById("close").addEventListener("click",close);
+  scrim.addEventListener("click",close);
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
+
+  /* ---- fit + pan + zoom ---- */
+  const field = document.querySelector(".field");
+  let baseScale = 1, userZoom = 1, panX = 0, panY = 0;
+  const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
+  function apply(){ stage.style.transform = `translate(${panX}px,${panY}px) scale(${baseScale*userZoom})`; }
+  function fit(){
+    const padV = innerWidth < 760 ? 14 : 30;
+    const aw = field.clientWidth - padV*2;
+    const ah = field.clientHeight - padV*2;
+    baseScale = Math.min(aw/W, ah/H, 1.06);
+    apply();
+  }
+  function resetView(){ userZoom = 1; panX = 0; panY = 0; fit(); }
+  addEventListener("resize",fit); fit();
+
+  // wheel zoom around cursor
+  field.addEventListener("wheel",e=>{
+    e.preventDefault();
+    const rect = stage.getBoundingClientRect();
+    const cx = rect.left + rect.width/2, cy = rect.top + rect.height/2;
+    const factor = e.deltaY < 0 ? 1.12 : 1/1.12;
+    const nz = clamp(userZoom*factor, 0.55, 4.5);
+    const rf = nz/userZoom;
+    panX -= (e.clientX - cx)*(rf-1);
+    panY -= (e.clientY - cy)*(rf-1);
+    userZoom = nz; apply();
+  }, {passive:false});
+
+  // drag to pan
+  let dragging=false, sx0=0, sy0=0, pX0=0, pY0=0;
+  field.addEventListener("pointerdown",e=>{
+    if(e.button!==0) return;
+    dragging=true; didPan=false; sx0=e.clientX; sy0=e.clientY; pX0=panX; pY0=panY;
+    field.classList.add("grabbing");
+  });
+  addEventListener("pointermove",e=>{
+    if(!dragging) return;
+    const dx=e.clientX-sx0, dy=e.clientY-sy0;
+    if(Math.abs(dx)+Math.abs(dy) > 4) didPan=true;
+    panX = pX0+dx; panY = pY0+dy; apply();
+  });
+  addEventListener("pointerup",()=>{ dragging=false; field.classList.remove("grabbing"); setTimeout(()=>didPan=false,0); });
+
+  // buttons
+  function zoomCenter(factor){ userZoom = clamp(userZoom*factor, 0.55, 4.5); apply(); }
+  document.getElementById("zin").addEventListener("click",()=>zoomCenter(1.2));
+  document.getElementById("zout").addEventListener("click",()=>zoomCenter(1/1.2));
+  document.getElementById("zreset").addEventListener("click",resetView);
+
+  /* ---- print: scale to one landscape page ---- */
+  addEventListener("beforeprint",()=>{ const s=Math.min(1080/W, 720/H); stage.style.transform=`scale(${s})`; });
+  addEventListener("afterprint", apply);
+})();
+</script>
+
+
+</body></html>

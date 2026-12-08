@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning Journey Map · Applied AI Pro (portfolio demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F4EEE2;
+    --paper:#FBF8F1;
+    --navy:#0F2A44;
+    --navy-soft:#3A5168;
+    --magenta:#C0392B;
+    --lightblue:#EAF1F8;
+    --line:#D9D0BE;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--cream);color:var(--navy);
+    font-family:"Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1480px;margin:0 auto;padding:44px 40px 36px;}
+
+  /* ---------- header ---------- */
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--magenta);font-weight:500;margin:0 0 10px;}
+  h1{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:46px;line-height:1.02;
+    letter-spacing:-.015em;margin:0 0 6px;}
+  h1 .thin{font-weight:500;color:var(--navy-soft);}
+  .sub{font-size:16px;color:var(--navy-soft);max-width:760px;line-height:1.5;margin:8px 0 0;}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
+  .chip{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.04em;
+    padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--navy);
+    background:var(--paper);}
+  .chip b{color:var(--magenta);font-weight:500;}
+
+  .legend{display:flex;flex-wrap:wrap;gap:22px;margin-top:22px;
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--navy-soft);letter-spacing:.03em;}
+  .legend span{display:inline-flex;align-items:center;gap:8px;}
+  .lk{width:22px;height:0;border-top:3px solid var(--navy);border-radius:2px;}
+  .lk.warm{border-top-color:var(--magenta);}
+  .ld{width:11px;height:11px;border-radius:50%;background:var(--navy);}
+  .ld.wow{background:var(--magenta);box-shadow:0 0 0 4px rgba(192,57,43,.16);}
+  .ld.ms{background:var(--paper);border:2px solid var(--navy);}
+
+  /* ---------- canvas card ---------- */
+  .canvas{margin-top:26px;background:var(--paper);border:1px solid var(--line);
+    border-radius:18px;padding:14px 18px 6px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 18px 40px -28px rgba(15,42,68,.4);}
+  svg{display:block;width:100%;height:auto;overflow:visible;}
+
+  /* ---------- stage cards ---------- */
+  .stages{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:26px;}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;
+    padding:16px 16px 18px;border-top:4px solid var(--navy);position:relative;}
+  .card .no{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.18em;
+    color:var(--navy-soft);}
+  .card h3{font-family:"Space Grotesk",sans-serif;font-size:16px;font-weight:600;
+    margin:3px 0 2px;line-height:1.15;}
+  .card .hero{font-size:11.5px;font-style:italic;color:var(--navy-soft);margin-bottom:12px;}
+  .card .mods{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--magenta);
+    margin-bottom:12px;letter-spacing:.02em;}
+  .row{font-size:12.5px;line-height:1.4;margin-bottom:9px;}
+  .row .lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--navy-soft);margin-bottom:1px;}
+  .bloom{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);
+    font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--navy);}
+
+  .note{margin-top:24px;background:var(--lightblue);border-left:4px solid var(--navy);
+    border-radius:0 10px 10px 0;padding:14px 18px;font-size:13.5px;line-height:1.55;color:var(--navy);max-width:980px;}
+  .note b{color:var(--magenta);}
+
+  footer{margin-top:26px;display:flex;justify-content:space-between;align-items:center;
+    border-top:1px solid var(--line);padding-top:14px;
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;color:var(--navy-soft);}
+
+  @media (max-width:1080px){
+    .stages{grid-template-columns:repeat(2,1fr);}
+    h1{font-size:36px;}
+  }
+  @media print{
+    body{background:#fff;}
+    .canvas,.card,.note{box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Learning Journey Map · Program blueprint</p>
+    <h1>Applied AI Pro <span class="thin">· the learner&rsquo;s journey</span></h1>
+    <p class="sub">The emotional and cognitive journey of a learner across the whole program, from the first session to launching their own project. The curve is emotional energy; the stages and lookout points mark where commitment is won or lost.</p>
+    <div class="meta">
+      <span class="chip"><b>8</b>&nbsp;months</span>
+      <span class="chip"><b>5</b>&nbsp;training + <b>3</b>&nbsp;mentoring</span>
+      <span class="chip"><b>10</b>&nbsp;modules</span>
+      <span class="chip"><b>60</b>&nbsp;ECTS</span>
+      <span class="chip">From zero</span>
+    </div>
+    <div class="legend">
+      <span><i class="lk"></i><i class="lk warm"></i>&nbsp;Emotional energy curve</span>
+      <span><i class="ld ms"></i> Transformation milestone</span>
+      <span><i class="ld wow"></i> WOW moment · lookout</span>
+      <span>Module colour = emotional stage</span>
+    </div>
+  </header>
+
+  <div class="canvas">
+    <svg id="ljm" viewBox="0 0 1400 520" preserveAspectRatio="xMidYMid meet" role="img"
+      aria-label="Emotional curve of the Applied AI Pro program across 10 modules"></svg>
+  </div>
+
+  <section class="stages" id="stages"></section>
+
+  <p class="note"><b>Macro view.</b> This map describes the learner&rsquo;s journey across the <b>program</b>. The journey inside a single <b>session</b> (opening, development, close, with the refusal and the WOW effect as inner beats) is the Session LJM, a separate document with the same fractal logic at the scale of minutes.</p>
+
+  <footer>
+    <span>The Waypoint Method · From Zero to Practitioner</span>
+    <span>Portfolio demo · Fictional academy and program</span>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  const SVG="http://www.w3.org/2000/svg";
+  const W=1400, MOD_W=140, N=10;
+  const cx = i => i*MOD_W + MOD_W/2;          // module center x
+  const bandTop=254, bandBot=286, bandMid=270;
+  const yOf = e => 430 - e*3.2;               // energy 0..100 -> y
+
+  // ----- data: edit here to retune -----
+  const modules=[
+    {n:"01", short:"Exponential Era",     energy:80, color:"#1B4965"},
+    {n:"02", short:"What is AI?",       energy:76, color:"#2A5A78"},
+    {n:"03", short:"Prompt Engineering",   energy:56, color:"#3D6B7D"},
+    {n:"04", short:"Agents",       energy:40, color:"#5E6E66"},
+    {n:"05", short:"AI for Video",       energy:30, color:"#74786B"},
+    {n:"06", short:"Vibe Coding",          energy:54, color:"#B9824F"},
+    {n:"07", short:"Monetization",         energy:70, color:"#C2703F"},
+    {n:"08", short:"AI Projects",         energy:80, color:"#C05A34"},
+    {n:"09", short:"Mentoring",       energy:87, color:"#C0392B"},
+    {n:"10", short:"Lift-off",             energy:95, color:"#A02C20"}
+  ];
+
+  const stages=[
+    {no:"STAGE 1", name:"Early enthusiasm", hero:"Ordinary world + the call", mods:[0,1],
+      color:"#1B4965", emo:"Expectation, high energy",
+      risk:"The promise is not kept in the first sessions",
+      interv:"Strong hook, cohort identity, a recognisable real case",
+      bloom:"Remember · Understand"},
+    {no:"STAGE 2", name:"First friction", hero:"Crossing the threshold", mods:[2],
+      color:"#3D6B7D", emo:"Effort, first doubts",
+      risk:"Silent drop in attendance",
+      interv:"Visible competence, community as social support",
+      bloom:"Apply"},
+    {no:"STAGE 3", name:"Valley of frustration", hero:"Tests and allies", mods:[3,4],
+      color:"#74786B", emo:"Frustration, doubts about own ability",
+      risk:"Silent dropout · the program&rsquo;s real peak of attrition",
+      interv:"Mentoring, extra Q&A, the first agent as a small win",
+      bloom:"Analyse · Evaluate"},
+    {no:"STAGE 4", name:"Consolidation and WOW", hero:"Transformation", mods:[5,6,7],
+      color:"#C2703F", emo:"Confidence regained, surprise, pride",
+      risk:"The WOW moment is not designed, so it never happens",
+      interv:"A guaranteed first MVP, output applied to the learner&rsquo;s own case",
+      bloom:"Apply · Create"},
+    {no:"STAGE 5", name:"Return with the elixir", hero:"Program close", mods:[8,9],
+      color:"#C0392B", emo:"Fulfilment, belonging",
+      risk:"An administrative close with no real learning output",
+      interv:"Capstone project deployed, 90-day plan, ongoing community",
+      bloom:"Create · Evaluate"}
+  ];
+
+  // touchpoints: pos above/below the curve at a module
+  const tps=[
+    {mod:0, pos:"above", label:"Onboarding · cohort welcome", kind:"std"},
+    {mod:0, pos:"below", label:"Opening poll · confidence",   kind:"poll"},
+    {mod:3, pos:"below", label:"First agent",             kind:"ms"},
+    {mod:4, pos:"below", label:"Extra Q&A · AMAs",          kind:"support"},
+    {mod:5, pos:"above", label:"WOW moment · first MVP",  kind:"wow"},
+    {mod:9, pos:"above", label:"Project deployed · 60 ECTS diploma", kind:"ms"},
+    {mod:9, pos:"below", label:"Closing poll · transfer", kind:"poll"}
+  ];
+
+  // ---------- helpers ----------
+  function el(tag,attrs,parent){
+    const e=document.createElementNS(SVG,tag);
+    for(const k in attrs) e.setAttribute(k,attrs[k]);
+    if(parent) parent.appendChild(e);
+    return e;
+  }
+  function txt(x,y,s,attrs,parent){
+    const t=el("text",Object.assign({x:x,y:y},attrs),parent);
+    t.textContent=s; return t;
+  }
+  function smooth(pts){
+    let d=`M ${pts[0].x} ${pts[0].y}`;
+    for(let i=0;i<pts.length-1;i++){
+      const p0=pts[i-1]||pts[i], p1=pts[i], p2=pts[i+1], p3=pts[i+2]||pts[i+1];
+      const c1x=p1.x+(p2.x-p0.x)/6, c1y=p1.y+(p2.y-p0.y)/6;
+      const c2x=p2.x-(p3.x-p1.x)/6, c2y=p2.y-(p3.y-p1.y)/6;
+      d+=` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2.x} ${p2.y}`;
+    }
+    return d;
+  }
+
+  const svg=document.getElementById("ljm");
+
+  // defs: gradients
+  const defs=el("defs",{},svg);
+  const lg=el("linearGradient",{id:"curveGrad",x1:"0",y1:"0",x2:"1",y2:"0"},defs);
+  [["0","#0F2A44"],["0.42","#3D6B7D"],["0.62","#B9824F"],["0.82","#C2703F"],["1","#C0392B"]]
+    .forEach(s=>el("stop",{offset:s[0],"stop-color":s[1]},lg));
+  const ag=el("linearGradient",{id:"areaGrad",x1:"0",y1:"0",x2:"0",y2:"1"},defs);
+  el("stop",{offset:"0","stop-color":"#0F2A44","stop-opacity":"0.12"},ag);
+  el("stop",{offset:"1","stop-color":"#0F2A44","stop-opacity":"0"},ag);
+
+  // ---------- stage tints + top labels ----------
+  stages.forEach(st=>{
+    const x0=st.mods[0]*MOD_W, x1=(st.mods[st.mods.length-1]+1)*MOD_W;
+    el("rect",{x:x0,y:62,width:x1-x0,height:376,fill:st.color,opacity:"0.06"},svg);
+    if(st.mods[0]>0) el("line",{x1:x0,y1:66,x2:x0,y2:438,stroke:"#D9D0BE","stroke-width":"1","stroke-dasharray":"2 4"},svg);
+    txt((x0+x1)/2, 40, st.no, {"text-anchor":"middle","font-family":"'IBM Plex Mono',monospace",
+      "font-size":"11","letter-spacing":"2.5",fill:st.color,"font-weight":"500"}, svg);
+    txt((x0+x1)/2, 56, st.name, {"text-anchor":"middle","font-family":"'Space Grotesk',sans-serif",
+      "font-size":"13.5","font-weight":"600",fill:"#0F2A44"}, svg);
+  });
+
+  // ---------- curve ----------
+  const pts=[{x:0,y:yOf(modules[0].energy)}]
+    .concat(modules.map((m,i)=>({x:cx(i),y:yOf(m.energy)})))
+    .concat([{x:W,y:yOf(modules[N-1].energy)}]);
+  const d=smooth(pts);
+
+  el("path",{d:`${d} L ${W} 430 L 0 430 Z`,fill:"url(#areaGrad)"},svg);
+  const line=el("path",{d:d,fill:"none",stroke:"url(#curveGrad)","stroke-width":"4",
+    "stroke-linecap":"round","stroke-linejoin":"round","pathLength":"1"},svg);
+
+  // draw-on animation (respect reduced motion)
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduce){
+    line.setAttribute("stroke-dasharray","1");
+    line.setAttribute("stroke-dashoffset","1");
+    line.style.transition="stroke-dashoffset 1.7s cubic-bezier(.6,.02,.2,1)";
+    requestAnimationFrame(()=>requestAnimationFrame(()=>line.setAttribute("stroke-dashoffset","0")));
+  }
+
+  // module dots on curve
+  modules.forEach((m,i)=>{
+    el("circle",{cx:cx(i),cy:yOf(m.energy),r:"3.4",fill:"#FBF8F1",stroke:m.color,"stroke-width":"2.4"},svg);
+  });
+
+  // ---------- chevron band (module spine) ----------
+  const notch=14;
+  modules.forEach((m,i)=>{
+    const L=i*MOD_W, R=(i+1)*MOD_W;
+    const left = i===0 ? `${L},${bandTop}` : `${L},${bandTop} ${L+notch},${bandMid}`;
+    const pts2 = i===0
+      ? `${L},${bandTop} ${R-notch},${bandTop} ${R},${bandMid} ${R-notch},${bandBot} ${L},${bandBot}`
+      : `${L},${bandTop} ${R-notch},${bandTop} ${R},${bandMid} ${R-notch},${bandBot} ${L},${bandBot} ${L+notch},${bandMid}`;
+    el("polygon",{points:pts2,fill:m.color},svg);
+    txt(L+ (i===0?14:20), bandMid-3, m.n, {"font-family":"'Space Grotesk',sans-serif",
+      "font-size":"15","font-weight":"700",fill:"#FBF8F1"}, svg);
+    txt(L+ (i===0?14:20), bandMid+12, m.short, {"font-family":"'IBM Plex Mono',monospace",
+      "font-size":"9.5",fill:"#FBF8F1","fill-opacity":"0.9"}, svg);
+  });
+
+  // ---------- touchpoints ----------
+  tps.forEach(tp=>{
+    const x=cx(tp.mod), cy=yOf(modules[tp.mod].energy);
+    const wow = tp.kind==="wow", ms = tp.kind==="ms";
+    let ny = tp.pos==="above" ? cy + (wow? -96 : -52) : cy + 60;
+    if(tp.pos==="above" && !wow) ny = Math.max(ny, 96);   // never collide with stage strip
+    if(tp.pos==="below") ny = Math.min(ny, 440);          // never collide with phase band
+    // connector
+    el("line",{x1:x,y1:cy,x2:x,y2:ny+(tp.pos==="above"?10:-10),
+      stroke: wow?"#C0392B":"#9AA7B0","stroke-width":wow?"1.6":"1",
+      "stroke-dasharray": wow?"3 3":"0", "stroke-opacity": wow?"0.9":"0.55"},svg);
+    // node
+    if(wow){
+      el("circle",{cx:x,cy:cy,r:"7",fill:"#C0392B"},svg);
+    } else if(ms){
+      el("circle",{cx:x,cy:cy,r:"5.5",fill:"#FBF8F1",stroke:"#0F2A44","stroke-width":"2.4"},svg);
+    } else {
+      el("circle",{cx:x,cy:cy,r:"4",fill:"#0F2A44"},svg);
+    }
+    // label
+    const anchor = (tp.mod>=8) ? "end" : (tp.mod<=0 ? "start" : "middle");
+    const lx = anchor==="end" ? x+18 : anchor==="start" ? x-2 : x;
+    if(wow){
+      const bw=152, bh=24, bx=lx-bw/2, by=ny-bh+2;
+      el("rect",{x:bx,y:by,width:bw,height:bh,rx:"12",fill:"#C0392B"},svg);
+      txt(lx, by+16, "WOW · first MVP", {"text-anchor":"middle","font-family":"'IBM Plex Mono',monospace",
+        "font-size":"11","font-weight":"500",fill:"#FBF8F1","letter-spacing":"0.5"}, svg);
+    } else {
+      txt(lx, ny + (tp.pos==="above"?0:4), tp.label,
+        {"text-anchor":anchor,"font-family":"'IBM Plex Mono',monospace","font-size":"10.5",
+         fill: ms?"#0F2A44":"#3A5168","font-weight": ms?"500":"400"}, svg);
+    }
+  });
+
+  // ---------- phase band ----------
+  const pbTop=452, pbBot=470, split=8*MOD_W;
+  el("rect",{x:0,y:pbTop,width:split,height:pbBot-pbTop,rx:"4",fill:"#0F2A44","opacity":"0.9"},svg);
+  el("rect",{x:split+4,y:pbTop,width:W-split-4,height:pbBot-pbTop,rx:"4",fill:"#C0392B","opacity":"0.9"},svg);
+  txt(split/2, pbTop+13, "5 MONTHS · INTENSIVE TRAINING", {"text-anchor":"middle",
+    "font-family":"'IBM Plex Mono',monospace","font-size":"10.5","letter-spacing":"1.5",fill:"#FBF8F1"}, svg);
+  txt(split+4+(W-split-4)/2, pbTop+13, "3 MONTHS · MENTORING", {"text-anchor":"middle",
+    "font-family":"'IBM Plex Mono',monospace","font-size":"10.5","letter-spacing":"1.5",fill:"#FBF8F1"}, svg);
+
+  // ---------- hero's journey strip ----------
+  const hjTop=486;
+  const hj=[
+    {mods:[0,1], t:"Ordinary world"},
+    {mods:[2],   t:"Crossing the threshold"},
+    {mods:[3,4], t:"Tests and allies"},
+    {mods:[5,6,7], t:"Transformation"},
+    {mods:[8,9], t:"Return with the elixir"}
+  ];
+  hj.forEach((h,i)=>{
+    const x0=h.mods[0]*MOD_W, x1=(h.mods[h.mods.length-1]+1)*MOD_W;
+    if(i>0) txt(x0, hjTop+12, "›", {"text-anchor":"middle","font-family":"'Space Grotesk',sans-serif",
+      "font-size":"13",fill:"#B9AE98"}, svg);
+    txt((x0+x1)/2, hjTop+12, h.t, {"text-anchor":"middle","font-family":"'IBM Plex Mono',monospace",
+      "font-size":"10.5","letter-spacing":"0.8",fill:"#3A5168","font-style":"italic"}, svg);
+  });
+
+  // ---------- stage cards ----------
+  const host=document.getElementById("stages");
+  stages.forEach(st=>{
+    const c=document.createElement("div");
+    c.className="card";
+    c.style.borderTopColor=st.color;
+    const a = st.mods[0]+1, b = st.mods[st.mods.length-1]+1;
+    const modLabel = (a===b) ? ("Module "+a) : ("Modules "+a+"–"+b);
+    c.innerHTML=`
+      <div class="no">${st.no.replace("STAGE ","STAGE · ")}</div>
+      <h3>${st.name}</h3>
+      <div class="hero">${st.hero}</div>
+      <div class="mods">${modLabel}</div>
+      <div class="row"><span class="lab">Emotion</span>${st.emo}</div>
+      <div class="row"><span class="lab">Risk</span>${st.risk}</div>
+      <div class="row"><span class="lab">Intervention</span>${st.interv}</div>
+      <div class="bloom">Bloom · ${st.bloom}</div>`;
+    host.appendChild(c);
+  });
+})();
+</script>
+</body>
+</html>
