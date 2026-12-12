@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nicolas Fernández · Applied AI & Learning Architect</title>
-<meta name="description" content="Applied AI and learning architect. I design learning systems where AI is part of the architecture, and I build the prototypes and evals that show whether they work.">
+<title>Nicolas Fernández · AI Enablement & Applied AI</title>
+<meta name="description" content="AI enablement and applied AI in learning. I build AI workflows and prototypes, evaluate them before they scale, set the guardrails and train the people who adopt them.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -126,6 +126,8 @@ nav.top .links a:hover{color:var(--accent)}
 .pill3{display:grid;gap:14px;margin:6px 0 14px}
 .pill3 div{border-left:3px solid var(--c);padding:4px 0 4px 16px}
 .pill3 b{display:block;font-size:17px}
+.pill3 .see{display:block;font-family:var(--mono);font-size:12.5px;color:var(--mute);margin-top:6px}
+.pill3 .see button{font:inherit;color:var(--accent);background:none;border:0;padding:0 2px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .role{padding:16px 0;border-bottom:1px solid var(--line)}
 .role h5{font-family:var(--serif);font-weight:500;font-size:21px;margin:0}
 .role .y{font-family:var(--mono);font-size:12px;color:var(--mute)}
@@ -159,9 +161,9 @@ footer button{background:none;border:0;font:inherit;color:var(--ink2);text-decor
 </nav>
 
 <header class="wrap open">
-  <div class="lbl">Applied AI &amp; Learning Architect · Spain</div>
+  <div class="lbl">AI Enablement &amp; Applied AI · Spain</div>
   <h1>I design learning systems where AI is part of the <em>architecture</em>, not an add-on.</h1>
-  <p class="lede">Ten years taking learning programs from discovery to scale, now focused on applied AI: I build the prototypes, write the evals that decide whether they work, and help the people who will use them, from teachers to senior leaders.</p>
+  <p class="lede">Ten years turning new tools and methods into everyday practice, now focused on AI: I build the workflows and prototypes, write the evals that decide whether they are ready, set the guardrails for using them, and train the people who adopt them.</p>
   <div class="cta"><a class="btn" href="#library">Open the library ↓</a><a class="btn ghost" href="mailto:nicolas.fh.psy@gmail.com">Email me</a></div>
 </header>
 
@@ -202,28 +204,29 @@ footer button{background:none;border:0;font:inherit;color:var(--ink2);text-decor
 <script>
 const V = [
 {id:"about", n:"I", kind:"Profile", t:"About me", years:"Spain", c:"var(--accent)", img:"assets/covers/portrait.jpg", pos:"50% 50%", typ:"Psychologist by training. Learning architect by practice.",
- body:`<figure style="margin:0 0 22px"><img src="assets/covers/portrait.jpg" alt="Nicolas Fernández" style="max-width:320px"></figure><p class="dek">Psychologist by training, learning architect by practice. For ten years I have designed learning that works at scale; today I make AI part of how it is designed, built and measured.</p>
+ body:`<figure style="margin:0 0 22px"><img src="assets/covers/portrait.jpg" alt="Nicolas Fernández" style="max-width:320px"></figure><p class="dek">Psychologist by training, learning architect by practice. For ten years I have turned new tools and methods into everyday practice; today I build, evaluate and scale AI in learning organisations.</p>
  <div class="stats">
   <div><span class="lbl">Now</span><b>AI Learning Journey Architect at Qlik</b></div>
   <div><span class="lbl">Built</span><b>Ayni-IA, a RAG assistant for teachers, presented at UN COP29</b></div>
-  <div><span class="lbl">Scaled</span><b>Teacher programs across 10+ Latin American countries</b></div>
-  <div><span class="lbl">Research</span><b>PhD candidate, AI in adult learning (Universidad de Sevilla)</b></div>
+  <div><span class="lbl">Led</span><b>Head of Learning; trainer teams with weekly train-the-trainer</b></div>
+  <div><span class="lbl">Evaluated</span><b>LLM-as-judge evals and expert baselines before AI scales</b></div>
  </div>
  <h4>What I bring</h4>
  <div class="pill3">
-  <div><b>Learning design that scales</b>Programs, methods and trainer systems built on learning science, from a 50-teacher pilot to networks across countries.</div>
-  <div><b>Hands-on applied AI</b>Prototypes, chained skills, RAG assistants and LLM evaluation. I build the thing, not just the slide about it.</div>
-  <div><b>Evidence, not impressions</b>Expert reference sets, agreement baselines and mixed methods, so a decision rests on data people can defend.</div>
+  <div><b>Build</b>Prototypes, chained AI skills, RAG assistants and agentic workflows through MCP. I build the thing, not just the slide about it.<span class="see">See <button data-open="ayni">V</button> · <button data-open="system">VI</button></span></div>
+  <div><b>Evaluate</b>LLM-as-judge, expert reference sets and agreement baselines, with success criteria fixed before the test, so a decision rests on data people can defend.<span class="see">See <button data-open="chatbot">III</button> · <button data-open="tagging">IV</button></span></div>
+  <div><b>Adopt</b>Train-the-trainer, onboarding and programs that turn a tool or a method into a habit, from a 50-teacher pilot to networks across countries.<span class="see">See <button data-open="game">VII</button> · <button data-open="profes">IX</button></span></div>
+  <div><b>Govern</b>Guardrails and human approval of AI actions, AI-ready content standards, operational definitions and data people can trust.<span class="see">See <button data-open="chatbot">III</button> · <button data-open="tagging">IV</button> · <button data-open="research">X</button></span></div>
  </div>
- <h4>How I work</h4><p>I start from the people who will use a tool, teachers, trainers or learners, and from what success should look like for them. Then I build the smallest thing that can be tested, decide in advance how it will be judged, and iterate. Most of my work sits where learning science, public-sector and partner realities, and AI meet.</p>
- <h4>Beyond work</h4><p>Author of <i>Education for the 21st Century</i> (2021). Spanish and English (C1). Based in Spain, open to relocation.</p>
+ <h4>How I work</h4><p>I start from the people who will use a tool and from what success should look like for them. Then I build the smallest thing that can be tested, decide in advance how it will be judged, set the guardrails before it touches production, and stay with the people using it until it becomes how the work gets done.</p>
+ <h4>Beyond work</h4><p>PhD candidate in AI and adult learning (Universidad de Sevilla). Author of <i>Education for the 21st Century</i> (2021). I like building things end to end, from browser prototypes to assembling a desktop PC. Spanish and English (C1). Based in Spain, open to relocation.</p>
  <div class="links"><a class="btn" href="#contact" onclick="document.getElementById('closeBtn').click()">Get in touch</a></div>`},
-{id:"career", n:"II", kind:"Career", t:"Roles", years:"2012 – now", c:"var(--c-career)", img:"assets/covers/speaking.jpg", pos:"45% 30%", typ:"Five roles, one thread: learning that works at scale.",
- body:`<p class="dek">Five roles, one thread: designing learning that works at scale, and lately, making AI part of how it is designed.</p>
+{id:"career", n:"II", kind:"Career", t:"Roles", years:"2012 – now", c:"var(--c-career)", img:"assets/covers/speaking.jpg", pos:"45% 30%", typ:"Five roles, one thread: getting new tools adopted at scale.",
+ body:`<p class="dek">Five roles, one thread: getting new methods and tools adopted at scale, and lately, AI.</p>
  <div class="role"><span class="y">Aug 2026 – present · Remote, Europe</span><h5>AI Learning Journey Architect · Qlik</h5><p>Architecting AI-augmented learning systems for Qlik&rsquo;s global learning platform, between learning strategy and technical implementation: AI-ready content, evaluation of AI tools before they scale, and tooling compared by capability rather than vendor. See volumes III and IV.</p></div>
- <div class="role"><span class="y">Mar 2026 – Aug 2026 · Spain</span><h5>Head of Learning · Learning Heroes (EdTech)</h5><p>Led the pedagogical architecture of the platform&rsquo;s RAG-based AI companion, adaptive learning paths, a validated teaching-quality measurement model and the full trainer lifecycle. Authored the method whitepaper and operational playbook, and encoded parts of the method as chained AI skills (volume VIII).</p></div>
+ <div class="role"><span class="y">Mar 2026 – Aug 2026 · Spain</span><h5>Head of Learning · Learning Heroes (EdTech)</h5><p>Led learning strategy across applied AI, research and data, the trainer ecosystem and product. Led the pedagogical architecture of the platform&rsquo;s RAG-based AI companion, adaptive learning paths and a validated teaching-quality measurement model. Led the trainer team with weekly train-the-trainer sessions on andragogy, classroom methodology and new AI tools. Authored the method whitepaper and operational playbook, and encoded the method as chained AI skills (volume VI).</p></div>
  <div class="role"><span class="y">2024 – 2025 · Remote, USA</span><h5>Advanced AI Data Trainer · Invisible Technologies</h5><p>Trained and evaluated LLMs for leading AI labs, aligning model outputs with human-centred design and adult learning standards.</p></div>
- <div class="role"><span class="y">2018 – 2025 · Chile</span><h5>Director of Research, Product &amp; Learning Design · Filantropía Cortés Solari</h5><p>Co-created Ayni-IA (volume V), scaled Profes en Red to 10+ Latin American countries (volume IX), represented the foundation network before Chile&rsquo;s Ministry of Education, UNESCO and universities, and led the UNESCO-backed COEDUXII conference.</p></div>
+ <div class="role"><span class="y">2018 – 2025 · Chile</span><h5>Director of Research, Product &amp; Learning Design · Filantropía Cortés Solari</h5><p>Co-created Ayni-IA (volume V), scaled Profes en Red to 10+ Latin American countries (volume IX), led a remote facilitator team that grew from 4 to 12, represented the foundation network before Chile&rsquo;s Ministry of Education, UNESCO and universities, and led the UNESCO-backed COEDUXII conference.</p></div>
  <div class="role"><span class="y">2012 – 2016 · Chile</span><h5>Training &amp; Evaluation Consultant · Cahuala Consultores and Municipality of La Reina</h5><p>Client-facing consulting: needs assessments, train-the-trainer programs, learning materials and impact evaluations for companies and public-sector initiatives. Clients included Metro de Santiago.</p></div>
  <figure><img src="assets/covers/speaking.jpg" alt="Nicolas Fernández presenting at the COEDUXII conference"><figcaption>Presenting at COEDUXII, the UNESCO-backed conference I led for three editions.</figcaption></figure>
  <h4>Education</h4><ul><li>PhD candidate in EdTech, AI in adult learning · Universidad de Sevilla</li><li>MSc in Social Research Methods · Universidad Diego Portales</li><li>BSc in Psychology · Universidad Diego Portales · certificates in clinical psychology and coaching</li></ul>`},
@@ -259,20 +262,7 @@ const V = [
  <h4>Outcome</h4><p>About a 20% rise in teachers&rsquo; disposition towards AI and a 25% rise in confidence adopting new technology. Presented at COP29 as a case of AI serving education in the Global South without displacing teachers.</p>
  <div class="lesson">RAG is a pedagogical decision, not a technical one. What you ground the assistant in is what makes teachers trust it.</div>
  <div class="links"><a class="btn" href="https://ayni-ia.com/" target="_blank" rel="noopener">Visit ayni-ia.com ↗</a><a class="btn ghost" href="https://www.youtube.com/watch?v=A-bOKz4ybTg&t=12902s" target="_blank" rel="noopener">Watch the COP29 presentation ↗</a></div>`},
-{id:"game", n:"VI", kind:"Prototype · game", t:"The Trainer&rsquo;s Journey", sp:"Onboarding Game", years:"2026", c:"var(--c-proto)", img:"assets/covers/game.jpg",
- body:`<p class="dek">An onboarding game for new trainers: five stages and a final boss that test the method, the role, the tools and stage presence.</p>
- <div class="meta"><span>Role: design and build</span><span>Shown as a fictional academy, in English</span></div>
- <h4>Why a game</h4><p>New trainers had a handbook they skimmed. The game turns it into practice: matching values to situations, branching classroom scenarios with consequences, sorting what belongs in a closing deliverable, spotting mistakes on a live set, and a timed final quiz with a pass mark.</p>
- <h4>Learning design inside</h4><ul><li>Retrieval practice instead of re-reading.</li><li>Feedback that explains why, and points back to the exact handbook section.</li><li>Scenarios where wrong choices play out before the learner can retry.</li></ul>
- <div class="links"><a class="btn" href="work/onboarding-game/">Play the game</a></div>
- <figure><img src="assets/covers/game.jpg" alt="Game map"><figcaption>The world map · sound on for the full effect.</figcaption></figure>`},
-{id:"ljm", n:"VII", kind:"Learning design", t:"Learning Journey Map", years:"2026", c:"var(--c-design)", img:"assets/covers/ljm.jpg",
- body:`<p class="dek">A program blueprint that maps the learner&rsquo;s emotional energy across eight months, so commitment is designed, not hoped for.</p>
- <h4>How it works</h4><p>The curve shows emotional energy module by module. Stages mark where commitment is won or lost, each with its risk and the intervention that answers it. Lookout points mark designed WOW moments, and the same logic repeats at the scale of a single session.</p>
- <h4>Why it matters</h4><p>The steepest drop in any long program is predictable: the valley of frustration around the first hard build. Mapping it lets you place mentoring, extra Q&amp;A and a guaranteed first win exactly where learners would otherwise quietly leave.</p>
- <div class="links"><a class="btn" href="work/learning-journey-map/">Open the map</a></div>
- <figure><img src="assets/covers/ljm.jpg" alt="Learning Journey Map"><figcaption>Fictional program · data-driven SVG, editable in one array.</figcaption></figure>`},
-{id:"system", n:"VIII", kind:"Learning design · AI skills", t:"The method as a system", years:"2026", c:"var(--c-design)", img:"assets/covers/pipeline.jpg",
+{id:"system", n:"VI", kind:"Prototype · AI skills", t:"The method as a system", years:"2026", c:"var(--c-design)", img:"assets/covers/pipeline.jpg",
  body:`<p class="dek">A teaching method only scales when it lives in documents, tools and AI skills that agree with each other. Two pieces show how I built that.</p>
  <h4>The knowledge tree</h4><p>An interactive map of the method&rsquo;s documents, from the core whitepaper down to playbooks, guides, scorecards and the onboarding game. Each document hangs from the one it derives from, so anyone can see why a rule exists.</p>
  <div class="links"><a class="btn ghost" href="work/knowledge-tree/">Explore the knowledge tree</a></div>
@@ -280,6 +270,19 @@ const V = [
  <ul><li>The class brief skill keeps briefs to one page, in plain language, with a three-act structure and never more than fifteen minutes without an activation.</li><li>The poll skill writes one retrieval poll per content block, with feedback ready for right and wrong answers.</li></ul>
  <div class="links"><a class="btn" href="work/course-pipeline/">Run the pipeline demo</a></div>
  <figure><img src="assets/covers/pipeline.jpg" alt="Program design pipeline demo"><figcaption>Fictional partner: a school network training 300 secondary teachers. Gates run live in your browser.</figcaption></figure>`},
+{id:"game", n:"VII", kind:"Prototype · game", t:"The Trainer&rsquo;s Journey", sp:"Onboarding Game", years:"2026", c:"var(--c-proto)", img:"assets/covers/game.jpg",
+ body:`<p class="dek">An onboarding game for new trainers: five stages and a final boss that test the method, the role, the tools and stage presence.</p>
+ <div class="meta"><span>Role: design and build</span><span>Shown as a fictional academy, in English</span></div>
+ <h4>Why a game</h4><p>New trainers had a handbook they skimmed. The game turns it into practice: matching values to situations, branching classroom scenarios with consequences, sorting what belongs in a closing deliverable, spotting mistakes on a live set, and a timed final quiz with a pass mark.</p>
+ <h4>Learning design inside</h4><ul><li>Retrieval practice instead of re-reading.</li><li>Feedback that explains why, and points back to the exact handbook section.</li><li>Scenarios where wrong choices play out before the learner can retry.</li></ul>
+ <div class="links"><a class="btn" href="work/onboarding-game/">Play the game</a></div>
+ <figure><img src="assets/covers/game.jpg" alt="Game map"><figcaption>The world map · sound on for the full effect.</figcaption></figure>`},
+{id:"ljm", n:"VIII", kind:"Learning design", t:"Learning Journey Map", years:"2026", c:"var(--c-design)", img:"assets/covers/ljm.jpg",
+ body:`<p class="dek">A program blueprint that maps the learner&rsquo;s emotional energy across eight months, so commitment is designed, not hoped for.</p>
+ <h4>How it works</h4><p>The curve shows emotional energy module by module. Stages mark where commitment is won or lost, each with its risk and the intervention that answers it. Lookout points mark designed WOW moments, and the same logic repeats at the scale of a single session.</p>
+ <h4>Why it matters</h4><p>The steepest drop in any long program is predictable: the valley of frustration around the first hard build. Mapping it lets you place mentoring, extra Q&amp;A and a guaranteed first win exactly where learners would otherwise quietly leave.</p>
+ <div class="links"><a class="btn" href="work/learning-journey-map/">Open the map</a></div>
+ <figure><img src="assets/covers/ljm.jpg" alt="Learning Journey Map"><figcaption>Fictional program · data-driven SVG, editable in one array.</figcaption></figure>`},
 {id:"profes", n:"IX", kind:"Program at scale", t:"Profes en Red", years:"2020 – 2025", c:"var(--c-program)", img:"assets/covers/profes.jpg",
  body:`<p class="dek">An online teacher development program, rebuilt from a 50-teacher pilot into a network across 10+ Latin American countries, sustained through ten iterations.</p>
  <div class="meta"><span>Role: Director of Research and Learning</span><span>ADDIE · mixed methods · pre/post</span></div>
